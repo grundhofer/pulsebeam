@@ -1,0 +1,591 @@
+{
+  "app": {
+    "title": "{{view}} · {{app}}",
+    "skip": "Skip to content"
+  },
+  "nav": {
+    "label": "Pages",
+    "start": "Start",
+    "teams": "My teams",
+    "settings": "Settings"
+  },
+  "common": {
+    "back": "Back",
+    "cancel": "Cancel",
+    "close": "Close",
+    "undo": "Undo",
+    "missing": "{{label}} is missing.",
+    "tooLong": "{{label}} is too long. At most {{max}} characters.",
+    "retry": "Try again",
+    "discard": "Discard",
+    "optional": "(optional)",
+    "toServer": "Goes to the server of {{app}} in the EU."
+  },
+  "more": {
+    "label": "More",
+    "theme": "Light or dark",
+    "system": "As the system",
+    "light": "Light",
+    "dark": "Dark",
+    "systemIsOn": "Light or dark follows the system.",
+    "lightIsOn": "Light is on.",
+    "darkIsOn": "Dark is on.",
+    "tone": "Tone",
+    "cool": "Cool",
+    "warm": "Warm",
+    "coolIsOn": "Cool tone is on.",
+    "warmIsOn": "Warm tone is on.",
+    "language": "Language"
+  },
+  "commands": {
+    "label": "Commands",
+    "search": "Search a command or setting",
+    "places": "Places",
+    "look": "Look",
+    "warm": "Warm tone",
+    "move": "move",
+    "run": "run",
+    "close": "close",
+    "none": "No command matches “{{query}}”.",
+    "keys": {
+      "shown": {
+        "Mod": "Ctrl",
+        "Enter": "Enter",
+        "Escape": "Esc"
+      },
+      "spoken": {
+        "Mod": "Command",
+        "Enter": "Return",
+        "Escape": "Escape",
+        "Up": "Up arrow",
+        "Down": "Down arrow"
+      },
+      "spokenOther": {
+        "Mod": "Control"
+      }
+    }
+  },
+  "start": {
+    "title": "Start",
+    "continue": "Back to “{{name}}”",
+    "all": "All teams on this device"
+  },
+  "landing": {
+    "tab": "Anonymous team check",
+    "claim": "How is your team really doing?",
+    "lede": "A short pulse every sprint and a guided check every quarter, anonymous and without an account. {{app}} shows first where you disagree.",
+    "ctaHint": "No account needed. You create a team and share the link.",
+    "description": "A team has one lasting link. Whoever has it answers the pulse in two minutes, whenever it suits them, or joins the check in the call. The server never keeps single answers for good, only the sums, and only from three answers.",
+    "trust": {
+      "anonymous": "No answer is ever tied to a name",
+      "account": "No account, not even for the facilitator",
+      "where": "Stored in the EU",
+      "tracking": "No analytics scripts, no cookies"
+    },
+    "preview": {
+      "label": "Example: a team room",
+      "caption": "Sample data",
+      "team": "Team North · Team check",
+      "state": "Pulse runs until Thursday, 12:00",
+      "here": "4 of 7 have answered",
+      "uneinig": "Split",
+      "card1": "Speaking up",
+      "card1meta": "3× good, 3× bad",
+      "card2": "Pace",
+      "card2meta": "6× so-so"
+    },
+    "howTitle": "How it goes",
+    "howRoles": "One person facilitates, everyone else comes in through the link, without a name.",
+    "steps": {
+      "make": {
+        "title": "1. Create a team and share the link",
+        "text": "You name the team, choose the team check or the DevEx check and share the link."
+      },
+      "pulse": {
+        "title": "2. A pulse every sprint",
+        "text": "Five questions, two minutes, whenever it suits each of you. The result comes at the deadline, from three answers. A calendar file reminds you of the rhythm."
+      },
+      "check": {
+        "title": "3. A check every quarter",
+        "text": "Card by card everybody picks in secret, then the cards are revealed and you talk about the one you disagree on most. It all goes into the same history."
+      }
+    },
+    "whyTitle": "Why {{app}}",
+    "why": {
+      "disagree": {
+        "title": "Disagreement, not the average",
+        "text": "“3× good, 3× bad” stands before “6× so-so”, though both have the same mean."
+      },
+      "anonymous": {
+        "title": "Anonymous because the server is built so",
+        "text": "No account, no names on answers, nothing below three answers."
+      },
+      "rhythm": {
+        "title": "Two rhythms on one link",
+        "text": "The pulse is the habit, the check the event. Both fill the same history."
+      },
+      "devex": {
+        "title": "For developer teams too",
+        "text": "The DevEx check asks about focus, waiting, code and shipping."
+      }
+    },
+    "faqTitle": "Questions and answers",
+    "faqGroups": {
+      "basics": "Basics",
+      "privacy": "Anonymity and data"
+    },
+    "faq": {
+      "cost": {
+        "q": "What does {{app}} cost?",
+        "a": "Nothing. {{app}} is a private project without ads."
+      },
+      "account": {
+        "q": "Do I need an account?",
+        "a": "No, nobody does. Whoever creates a team facilitates it from their browser; a facilitator link takes that right to another device."
+      },
+      "catalogues": {
+        "q": "Which questions does {{app}} ask?",
+        "a": "Two catalogues: the team check with ten cards on purpose, pace, collaboration and workload, and the DevEx check with eight cards on focus, feedback, code and shipping."
+      },
+      "small": {
+        "q": "From how many people does it make sense?",
+        "a": "There are results only from three answers. Below five people, colleagues can still work out single answers when they know their own. {{app}} says so when the team is created."
+      },
+      "anonymous": {
+        "q": "How anonymous is it really?",
+        "a": "No answer is tied to a name, not even for the facilitator. The server never keeps single answers for good, only the sums. There are no interim results, only the number of answers.",
+        "more": "All guarantees and limits"
+      },
+      "where": {
+        "q": "Where is the data?",
+        "a": "In a Cloudflare data centre in the EU. The connection may arrive at a nearer location; the privacy notice has the details."
+      },
+      "howLong": {
+        "q": "How long does a team stay?",
+        "a": "Until 180 days after it was last used. The facilitator can delete it at any time."
+      }
+    },
+    "closingTitle": "Ready for your first pulse?",
+    "closingText": "Create a team and share the link. That is all it takes.",
+    "cataloguesTitle": "Two catalogues",
+    "cataloguesLead": "Every card has two poles. The pulse asks five of them, the check all of them.",
+    "catalogueLink": "All cards of the {{name}}"
+  },
+  "teams": {
+    "title": "My teams",
+    "emptyTitle": "No teams yet",
+    "emptyText": "A team shows here once you have created it or opened its room.",
+    "onDevice_one": "1 team on this device.",
+    "onDevice_other": "{{count}} teams on this device.",
+    "visited": "Last on {{date}}",
+    "visitedAdmin": "Last on {{date}} · you facilitate",
+    "more": "More on “{{name}}”",
+    "remove": "Remove from the list",
+    "removeTitle": "Remove the team from the list?",
+    "removeText": "“{{name}}” disappears from this device's list. The team itself stays as it is.",
+    "removeTextAdmin": "“{{name}}” disappears from this device's list. The team itself stays as it is, but this device no longer facilitates it.",
+    "removeConfirm": "Remove"
+  },
+  "new": {
+    "title": "Create team",
+    "submit": "Create team",
+    "name": "Team name",
+    "nameHelp": "Such as “Team North”. Everyone with the link sees it.",
+    "catalogue": "Question catalogue",
+    "size": "Team size",
+    "sizeHelp": "How many people are in the team, {{min}} to {{max}}. {{app}} later measures the number of answers against it.",
+    "sizeWrong": "The team size must be between {{min}} and {{max}}.",
+    "small": "With fewer than {{count}} people, colleagues can work out single answers from three answers. {{app}} shows nothing below three answers.",
+    "making": "Creating the team …",
+    "limited": "Too many teams were just created from here. Your details are still there; try again in a minute.",
+    "spent": "All of today's teams are taken. It goes on at {{time}}. Your details are still there.",
+    "failed": "The team could not be created. Your details are still there; check the connection and try again.",
+    "unsavedTitle": "Discard the details?",
+    "unsavedText": "The team is not created yet. If you leave now, the details are gone."
+  },
+  "team": {
+    "title": "Team",
+    "opening": "Opening the team room …",
+    "unknownTitle": "Unknown team",
+    "unknownText": "This team does not exist. Perhaps it was deleted, or the link is incomplete.",
+    "failedText": "The team room could not be opened. Check the connection.",
+    "deletedTitle": "Team deleted",
+    "deletedText": "This team was deleted. What was stored for it is gone.",
+    "fullTitle": "Team room full",
+    "fullText": "There are {{count}} people in the team room right now, no more fit. Try again later.",
+    "copyLink": "Copy link",
+    "copied": "Copied",
+    "copyFailed": "Copying failed",
+    "copyAdminLink": "Copy facilitator link",
+    "adminLinkCopied": "Facilitator link copied. Whoever has it facilitates this team and can delete it: pass it on only if someone is to facilitate with you.",
+    "state": "State of the team",
+    "noRound": "No round yet",
+    "here_one": "1 person is here now",
+    "here_other": "{{count}} people are here now",
+    "facts_one": "{{catalogue}} · 1 person in the team",
+    "facts_other": "{{catalogue}} · {{count}} people in the team",
+    "memberNext": "As soon as the moderation starts a pulse or a check, you take part here.",
+    "adminNext": "Share the link with your team and start a pulse or a check.",
+    "connecting": "Connecting …",
+    "offline": "No connection. It goes on as soon as it is back.",
+    "outdated": "There is a new version of {{app}}. Reload the page.",
+    "reload": "Reload",
+    "cardsTitle": "The cards of the {{catalogue}}",
+    "cardsLead": "Every card has two poles. The pulse asks the five that are marked.",
+    "pulseMark": "in the pulse",
+    "good": "Good:",
+    "bad": "Bad:",
+    "moderation": "Facilitation",
+    "moderationText": "You facilitate this team. It deletes itself on {{date}} unless someone uses it before.",
+    "keep": "Keep",
+    "kept": "The team stays until {{date}}.",
+    "delete": "Delete team",
+    "deleteTitle": "Delete the team?",
+    "deleteText": "“{{name}}” is deleted for everyone. This cannot be undone.",
+    "deleteConfirm": "Delete",
+    "small": "With fewer than {{count}} people, colleagues can work out single answers from three answers.",
+    "reject": {
+      "NOT_ADMIN": "Only the facilitator may do that.",
+      "INVALID": "That did not work. Reload the page and try again.",
+      "RATE_LIMIT": "Too much at once. Wait a moment and try again.",
+      "LOST": "That was lost while there was no connection. Try again.",
+      "ROUND_OPEN": "A round is already running. End it before you start a new one.",
+      "UNKNOWN_CARD": "The team's catalogue has no such cards. Reload the page.",
+      "NO_ROUND": "There is no such round any more. Reload the page.",
+      "ROUND_LIMIT": "This team already has as many rounds as it can keep.",
+      "NOT_NOW": "The check has moved on meanwhile. The view is up to date now.",
+      "ACTION_LIMIT": "This check has three actions already.",
+      "NO_ACTION": "This action is gone."
+    },
+    "dismiss": "Close"
+  },
+  "pulse": {
+    "running": "Pulse runs until {{when}}",
+    "answered_one": "1 of {{size}} has answered",
+    "answered_other": "{{count}} of {{size}} have answered",
+    "overCount": "More answers than people in the team: maybe someone answered twice, or the team size is out of date.",
+    "youAnswered": "You have answered. You can change your answer until the deadline.",
+    "notYet": "You have not answered yet. It takes about two minutes.",
+    "adminRunning": "The result appears at the deadline if at least three have answered. You can also close the pulse earlier.",
+    "lastClosed": "Last pulse of {{date}}",
+    "lastNote_one": "1 answer",
+    "lastNote_other": "{{count}} answers",
+    "mostSplit": "Least agreed: {{card}}",
+    "allAgreed": "The team agreed on every card.",
+    "discarded": "Too few answers, nothing kept",
+    "discardedNote": "The last pulse had fewer than three answers. So PulseBeam shows nothing and kept nothing.",
+    "openResult": "View result",
+    "answer": "Answer pulse",
+    "change": "Change answer",
+    "start": "Start pulse",
+    "close": "Close now",
+    "answerSelf": "Answer yourself",
+    "changeSelf": "Change your answer",
+    "closeTitle": "Close the pulse now?",
+    "closeText": "The pulse ends now. Everyone sees the sums; the single answers are deleted.",
+    "closeTextFew_one": "So far only 1 person has answered. Below three answers PulseBeam shows nothing and keeps nothing.",
+    "closeTextFew_other": "So far only {{count}} have answered. Below three answers PulseBeam shows nothing and keeps nothing.",
+    "closeConfirm": "Close",
+    "rounds": "Rounds",
+    "roundRow": "Pulse of {{date}}",
+    "roundMeta_one": "1 answer",
+    "roundMeta_other": "{{count}} answers",
+    "roundDiscarded": "Too few answers, nothing kept",
+    "levels": {
+      "good": "Good",
+      "meh": "So-so",
+      "bad": "Bad"
+    },
+    "spread": {
+      "agreed": "agreed",
+      "mixed": "mixed",
+      "split": "split"
+    },
+    "trend": {
+      "better": "better than last time",
+      "same": "same as last time",
+      "worse": "worse than last time",
+      "first": "asked for the first time"
+    },
+    "flowTitle": "Answer pulse",
+    "step": "Question {{n}} of {{count}}",
+    "next": "Next: question {{n}}",
+    "previous": "Back",
+    "submit": "Send",
+    "sending": "Sending …",
+    "choose": "Pick one of the three steps.",
+    "question": "How is it with “{{card}}”?",
+    "anonymous": "Anonymous: your answer is tied to no name, and results only appear from three answers.",
+    "thanksTitle": "Thank you",
+    "thanksText": "Your answer has arrived. The result appears on {{when}} if at least three have answered.",
+    "backToTeam": "Back to the team",
+    "noPulse": "No pulse is running.",
+    "noPulseText": "The pulse is over, or the moderation has not started one yet.",
+    "error": {
+      "closed": "This pulse is already closed. Your answer no longer counts.",
+      "invalid": "The answer does not fit this pulse. Reload the page.",
+      "full": "This pulse takes no more answers.",
+      "limited": "Too many answers from this connection. Wait a minute and try again.",
+      "failed": "Sending failed. Check the connection and try again."
+    },
+    "startTitle": "Start pulse",
+    "days": "Runs",
+    "daysOption_one": "1 day",
+    "daysOption_other": "{{count}} days",
+    "daysHelp": "The pulse ends at the next full hour after that: {{when}}.",
+    "cards": "Questions",
+    "cardsHelp": "At most {{max}}. The pulse's cards are preselected.",
+    "cardsMissing": "Pick at least one question.",
+    "cardsFull": "No more than {{max}} questions. Take one out first.",
+    "onlyAdmin": "The moderation starts a pulse.",
+    "alreadyRunning": "A pulse is already running.",
+    "resultTitle": "Result",
+    "resultHead": "Pulse of {{date}}",
+    "resultNote_one": "1 answer · least agreed cards first",
+    "resultNote_other": "{{count}} answers · least agreed cards first",
+    "counts": "{{good}} good, {{meh}} so-so, {{bad}} bad",
+    "share": "{{level}}: {{count}}",
+    "markdown": "Save as Markdown",
+    "unknownRound": "There is no such round.",
+    "unknownRoundText": "Maybe it is still running, or the link is incomplete.",
+    "discardedTitle": "Too few answers",
+    "md": {
+      "title": "{{team}} · pulse of {{date}}",
+      "answers_one": "1 answer, least agreed cards first.",
+      "answers_other": "{{count}} answers, least agreed cards first.",
+      "from": "From PulseBeam: sums only, no single answers."
+    }
+  },
+  "check": {
+    "title": "Check",
+    "tab": "Check · {{team}}",
+    "start": "Start a check",
+    "startTitle": "The quarterly check",
+    "startText": "A guided check with all {{count}} cards of the catalogue: everyone chooses in private, then you reveal together. Best in a call or in the room, with about 45 minutes.",
+    "startBlocked": "No check can start while a pulse runs.",
+    "go": "Go to the check",
+    "running": "Check running · card {{n}} of {{count}}",
+    "runningNote": "Everyone chooses in private, the moderation reveals each card for all.",
+    "state": "Card {{n}} of {{count}} · {{chosen}} of {{here}} have chosen",
+    "revealedSplit": "Revealed: {{spread}}",
+    "revealedFew": "Revealed: too few votes",
+    "here_one": "1 person is here",
+    "here_other": "{{count}} people are here",
+    "names": "With names: {{names}}",
+    "chooseLegend": "How is „{{card}}“?",
+    "secret": "Nobody sees your choice. Only the sums are revealed, and only from three votes.",
+    "yourChoice": "Your choice: {{level}}. You can change it until the card is revealed.",
+    "waitReveal": "The moderation reveals once everyone has chosen.",
+    "few": "Too few votes",
+    "fewText": "Below three votes PulseBeam shows nothing and keeps nothing.",
+    "announce": "Revealed: {{good}} good, {{meh}} so-so, {{bad}} bad, {{spread}}",
+    "announceFew": "Revealed: too few votes",
+    "reveal": "Reveal",
+    "next": "Next card",
+    "end": "End the check",
+    "skip": "Skip this card",
+    "shortcuts": "Keys: A reveals, N shows the next card.",
+    "endTitle": "End the check?",
+    "endText": "The check ends now. What stays are the sums of the revealed cards with at least three votes, and the actions.",
+    "endConfirm": "End",
+    "action": "Action for this card",
+    "actionHelp": "At most {{max}} per check, one per card. Saving it empty takes it away.",
+    "actionSave": "Note the action",
+    "actionNoted": "Noted: {{text}}",
+    "actionLimit": "This check has {{max}} actions already. Take one away to note another.",
+    "nameTitle": "Your name in the check",
+    "nameHelp": "Optional. The others only see who is here, never who chose what. The name is not stored.",
+    "nameLabel": "Name",
+    "nameSave": "Show",
+    "nameShown": "You are shown here as „{{name}}“.",
+    "nameRemove": "Hide my name again",
+    "none": "No check is running.",
+    "noneText": "The check is over, or the moderation has not started one yet.",
+    "lastClosed": "Last check of {{date}}",
+    "roundRow": "Check of {{date}}",
+    "resultHead": "Check of {{date}}",
+    "fewCards": "Too few votes: {{cards}}",
+    "actions": "Actions",
+    "actionsLead": "What the checks decided. Anyone in the team can tick one off.",
+    "actionDone": "Done",
+    "actionFrom": "{{card}} · check of {{date}}",
+    "md": {
+      "title": "{{team}} · check of {{date}}"
+    }
+  },
+  "settings": {
+    "title": "Settings",
+    "motion": "Always reduce motion",
+    "motionHelp": "New things then appear without motion, they only fade in. Applies even when the device allows motion.",
+    "about": "About",
+    "version": "Version",
+    "sender": "A tool by",
+    "senderName": "sebaro",
+    "storage": "Storage",
+    "storageValue": "Teams you created or opened, and your facilitator rights: in the browser's storage on this device. What belongs to a team: on the server of {{app}} in the EU, until 180 days after it was last used"
+  },
+  "licences": {
+    "title": "Licences",
+    "text": "{{app}} contains this free software and these fonts.",
+    "texts": "All licence texts as a text file"
+  },
+  "legal": {
+    "imprint": "Imprint",
+    "privacy": "Privacy",
+    "accessibility": "Accessibility",
+    "draft": "Draft: marked details are still missing, and the operator has not released this version yet.",
+    "asOf": "As of {{date}}"
+  },
+  "footer": {
+    "copyright": "© {{year}} {{app}}",
+    "github": "GitHub",
+    "source": "Source code of the running version"
+  },
+  "notFound": {
+    "title": "Unknown address",
+    "text": "Nothing is at this address.",
+    "link": "To the start"
+  },
+  "error": {
+    "title": "Error",
+    "text": "This view could not be shown. Load the page again.",
+    "retry": "Try again"
+  },
+  "history": {
+    "title": "History",
+    "tab": "History · {{team}}",
+    "state_one": "1 round since {{date}}",
+    "state_other": "{{count}} rounds since {{date}}",
+    "kept_one": "1 of them with a result. Rounds with fewer than three answers stand in it as “too few”.",
+    "kept_other": "{{count}} of them with a result. Rounds with fewer than three answers stand in it as “too few”.",
+    "lead": "Every question over all rounds, the newest on the left. Per round the numbers good · so-so · bad and the spread. Sums only.",
+    "emptyTitle": "No history yet",
+    "emptyText": "The history shows every question over all rounds, pulse and check together. It begins once the first round is over.",
+    "table": "History per question",
+    "question": "Question",
+    "few": "too few",
+    "none": "not asked",
+    "unasked": "Never asked yet: {{cards}}",
+    "actionsLead": "What the checks decided, as things stand today.",
+    "actionOpen": "Open",
+    "markdown": "Save history as Markdown",
+    "open": "Open the history",
+    "md": {
+      "title": "{{team}} · history",
+      "lead_one": "1 round since {{date}}, the newest first.",
+      "lead_other": "{{count}} rounds since {{date}}, the newest first.",
+      "line": "{{round}}: {{counts}} · {{spread}}",
+      "few": "{{round}}: too few answers, nothing kept"
+    }
+  },
+  "cadence": {
+    "section": "Rhythm",
+    "title": "Rhythm of the pulse",
+    "rhythm_one": "Every week on {{weekday}} at {{time}}",
+    "rhythm_other": "Every {{count}} weeks on {{weekday}} at {{time}}",
+    "zone": "time zone {{zone}}",
+    "next": "Next pulse: {{when}}",
+    "lead": "A reminder in the calendar with the team's link. The pulse does not start by itself: the moderation starts it.",
+    "noneAdmin": "No rhythm yet. With a rhythm the team gets a calendar file with the team's link as a recurring event.",
+    "calendar": "Save calendar file",
+    "calendarHelp": "A recurring event for Apple Calendar, Google Calendar or Outlook. When the rhythm changes, save the file again.",
+    "set": "Set the rhythm",
+    "change": "Change the rhythm",
+    "weekday": "Weekday",
+    "every": "How often",
+    "everyOption_one": "Every week",
+    "everyOption_other": "Every {{count}} weeks",
+    "time": "Time",
+    "timeHelp": "In the time zone {{zone}}. The first one: {{when}}.",
+    "timeMissing": "Time is missing.",
+    "remove": "Remove the rhythm",
+    "save": "Save",
+    "onlyAdmin": "The moderation sets the rhythm.",
+    "ics": {
+      "summary": "PulseBeam: pulse of {{team}}",
+      "description": "Time for the pulse of {{team}}. The moderation starts it, everybody answers through the team's link: {{link}}",
+      "alarm": "Pulse of {{team}}"
+    }
+  },
+  "public": {
+    "catalogue": {
+      "tab": "{{name}}: all cards and their poles",
+      "description": "The {{name}} of {{app}}: {{count}} cards with two poles each, five of them in the pulse. Anonymous, no account, results only from three answers.",
+      "lead": "Every card has two poles: what it looks like when it goes well, and what it looks like when it doesn't. Everybody picks “good”, “so-so” or “bad”, anonymously.",
+      "cardsTitle": "The {{count}} cards",
+      "useTitle": "How you use the {{name}}",
+      "usePulse": "In the pulse, {{app}} asks five cards: {{cards}}. Everybody answers in two minutes, whenever it suits them.",
+      "useCheck": "In the check you go through all {{count}} cards live, on a call or in the room: everybody picks in secret, then the moderation reveals, and you talk about the card.",
+      "useResult": "There is a result only from three answers. The cards you agree on least come first.",
+      "otherTitle": "The other catalogue",
+      "otherLink": "To the {{name}}",
+      "start": "Create a team with the {{name}}",
+      "startNote": "No account needed. You choose the catalogue when you create the team; it stays fixed after that."
+    },
+    "anonymity": {
+      "title": "How {{app}} stays anonymous",
+      "tab": "Anonymity",
+      "footer": "Anonymity",
+      "description": "What the server of {{app}} guarantees so that no answer is tied to a person, and what it cannot guarantee.",
+      "lead": "{{app}} does not just promise anonymity: the server is built that way. Here is what it guarantees, and what it cannot guarantee.",
+      "guaranteesTitle": "What the server guarantees",
+      "guarantees": {
+        "names": {
+          "title": "No answer next to a name",
+          "text": "There are no accounts and no email addresses. Nobody has to give a name. Whoever shows one in a check of their own free will appears only in the list of those present, never next to a vote, and the name is not stored."
+        },
+        "check": {
+          "title": "In the check, no single vote on the server",
+          "text": "A vote in the check stays only with the person's open connection until the moderation reveals the card. Then the server counts, keeps the sum and drops the votes. The database never holds a single vote."
+        },
+        "pulse": {
+          "title": "In the pulse, single answers only until it closes",
+          "text": "An answer to a pulse stays on the server until the pulse ends: under a check value instead of a name, so that a second answer from the same browser replaces the first. When it closes, the answers are deleted and the sums remain."
+        },
+        "progress": {
+          "title": "No interim results",
+          "text": "While a round runs, nobody sees how people voted, not even the moderation. All anyone sees is how many have answered."
+        },
+        "threshold": {
+          "title": "Nothing below three answers",
+          "text": "With fewer than three answers, {{app}} shows no result and stores none, for anybody."
+        },
+        "moderation": {
+          "title": "The moderation sees no more",
+          "text": "The moderation runs the round: it starts it, reveals and closes it. It sees the same numbers as everybody else."
+        },
+        "data": {
+          "title": "Little data, in the EU",
+          "text": "What is stored is the team's name, its catalogue, its size, its rhythm, the sums of its rounds and its actions. They are kept at Cloudflare in the EU. There are no cookies and no analytics."
+        },
+        "deletion": {
+          "title": "A team goes again",
+          "text": "A team deletes itself 180 days after it was last used, and the moderation can delete it at any time. After that {{app}} keeps nothing of it; only Cloudflare's backup may hold it for a few more days."
+        }
+      },
+      "limitsTitle": "What it cannot guarantee",
+      "limits": {
+        "small": {
+          "title": "Small teams",
+          "text": "With three answers and “2× good, 1× bad”, the two who picked “good” know who picked “bad”. The threshold protects against the moderation and against outsiders, not against the arithmetic of those who know their own answer. Below five people, {{app}} says so when the team is made."
+        },
+        "twice": {
+          "title": "A second browser",
+          "text": "Whoever answers from a second browser or a second device counts twice. {{app}} does not notice, but it says so when more answers come in than the team has people."
+        },
+        "link": {
+          "title": "The link is the right",
+          "text": "Whoever has the team's link can answer and sees the sums and the history. Share it only within the team."
+        },
+        "talk": {
+          "title": "What you say",
+          "text": "In the check you talk about the results. What is said there is as anonymous as any conversation: not at all."
+        }
+      },
+      "legalTitle": "No legal advice",
+      "legal": "This page describes what the software does. It is not legal advice. Whether a works council has a say when a team uses {{app}} is not decided by the tool but by the situation in your company.",
+      "privacy": "What exactly is stored, where and for how long, is in the privacy notice.",
+      "privacyLink": "To the privacy notice"
+    }
+  }
+}

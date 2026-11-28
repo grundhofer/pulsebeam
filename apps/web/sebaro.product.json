@@ -1,0 +1,28 @@
+{
+  "$comment": "The sign is provisional (a pulse line), drawn for stage 1 so the product has a tile; the owner has not chosen a sign yet (PLAN.md 7.3). After any change here: pnpm sebaro:build (src/sebaro/product/PRODUCT-CONTRACT.md).",
+  "schemaVersion": "1.0",
+  "id": "pulsebeam",
+  "name": "PulseBeam",
+  "tile": "collaboration",
+  "sign": {
+    "glyph": [
+      {
+        "d": "M2 12 H7 L9.5 6 L14.5 18 L17 12 H22",
+        "paint": "stroke"
+      }
+    ]
+  },
+  "outputs": [
+    "web"
+  ],
+  "web": {
+    "manifest": {
+      "id": "/",
+      "lang": "de",
+      "dir": "ltr",
+      "start_url": "/",
+      "scope": "/",
+      "display": "browser"
+    }
+  }
+}

@@ -1,0 +1,124 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "pulsebeam",
+  "main": "./src/index.ts",
+  // The product's address: pulsebeam.de as a custom domain of the Worker (stage 5). The owner bought the domain and
+  // its zone is in the same Cloudflare account, with www redirecting to the apex (PLAN.md 7.2): ONE canonical host,
+  // as IdeaBeam's, because every capability this app hands out lives in localStorage (session key, admin token), and
+  // localStorage is per ORIGIN. Nothing is deployed before the owner says so (scripts/production-deploy.sh, which
+  // refuses a build without this route). The local runs and the tests read this file too and never reach a route; the
+  // preview has `routes: []` below.
+  "routes": [{ "pattern": "pulsebeam.de", "custom_domain": true }],
+  // Load-bearing: declaring ANY route switches the workers.dev subdomain off by default, and at RetroBeam the first
+  // deploy of its route took the product down with it (the custom domain could not attach). Kept on, a failed or
+  // pending custom domain never leaves the product without an address; its pages there answer noindex
+  // (apps/web/static/_headers). After IdeaBeam's (docs/HERKUNFT.md).
+  "workers_dev": true,
+  // The same date as RetroBeam and IdeaBeam. The test pool (@cloudflare/vitest-pool-workers) brings a workerd of
+  // its own, older than wrangler's: the 0.23.0 one refuses any date after 2026-08-22, so a newer date here fails
+  // every worker test.
+  "compatibility_date": "2026-07-01",
+  "assets": {
+    // In dev/build the Vite plugin replaces this with the SPA client build;
+    // ./public only backs `wrangler dev` without Vite and the test pool.
+    "directory": "./public",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"],
+  },
+  "vars": {
+    // How many teams the product makes on one UTC day (PLAN.md 3.5). The free plan's allowance is the account's and
+    // shared with RetroBeam and IdeaBeam; this keeps PulseBeam's share below the edge. A team writes few rows (no
+    // single vote is ever stored), so the number is the shared rules' 80. The Worker's tests name a number of their
+    // own (vitest.config.ts), local runs theirs in .dev.vars: a day of tests makes more teams.
+    "DAILY_TEAMS": "80",
+  },
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "TEAM_ROOM",
+        "class_name": "TeamRoom",
+      },
+      {
+        "name": "RATE_LIMITER",
+        "class_name": "RateLimiter",
+      },
+    ],
+  },
+  // A per-IP brake on making teams: it is unauthenticated, and each team is a Durable Object with storage and an
+  // alarm. Best effort only (src/index.ts explains why the RateLimiter object stands behind it). The namespace id
+  // is this product's own: the same id as RetroBeam's (1001, 1002), FokusBeam's (2001) or IdeaBeam's (3001) would
+  // share their counters.
+  "ratelimits": [
+    {
+      "name": "CREATE_LIMITER",
+      "namespace_id": "4001",
+      "simple": { "limit": 10, "period": 60 },
+    },
+    // A per-IP brake on answering a pulse (POST /api/teams/:id/pulse): answering needs no socket, and every answer is
+    // a row written. Thirty a minute is far above a person (who answers once and may change it) and far below a loop.
+    // Best effort, like the one above; the team itself takes at most MAX_PULSE_ANSWERS per pulse.
+    {
+      "name": "ANSWER_LIMITER",
+      "namespace_id": "4002",
+      "simple": { "limit": 30, "period": 60 },
+    },
+  ],
+  "migrations": [
+    {
+      "tag": "v1",
+      // SQLite-backed is the only DO type available on the free plan; the
+      // limiter stores one row, the day's count of teams (see rate-limiter.ts).
+      "new_sqlite_classes": ["TeamRoom", "RateLimiter"],
+    },
+  ],
+  "observability": {
+    "enabled": true,
+    "logs": {
+      // Invocation logs retain the full request URL, and every team URL IS the
+      // capability of everybody in the team. Retaining them contradicts "no tracking".
+      // Explicit console.error output is unaffected and still reaches Workers Logs.
+      "invocation_logs": false,
+    },
+  },
+  "env": {
+    // The preview: the Worker `pulsebeam-vorschau` at its workers.dev address, for trying a state on other devices
+    // (scripts/preview-deploy.sh builds it with CLOUDFLARE_ENV=vorschau). The top level above is the product,
+    // `pulsebeam` (scripts/production-deploy.sh). Two Workers with two Durable Object namespaces: the preview's
+    // teams stay the preview's. After IdeaBeam's environment `vorschau` (docs/HERKUNFT.md).
+    "vorschau": {
+      // EMPTY ON PURPOSE, and load-bearing: `routes` is inherited by a named environment, so without this line the
+      // preview would claim the product's domain and answer it from its own, separate teams.
+      "routes": [],
+      // wrangler does NOT inherit vars and bindings into a named environment: each is repeated here, or it is
+      // missing. `migrations`, `observability`, `assets` and `workers_dev` are inherited.
+      "vars": {
+        // the preview's day's budget of teams, as IdeaBeam's preview has 5 walls
+        "DAILY_TEAMS": "5",
+      },
+      "durable_objects": {
+        "bindings": [
+          {
+            "name": "TEAM_ROOM",
+            "class_name": "TeamRoom",
+          },
+          {
+            "name": "RATE_LIMITER",
+            "class_name": "RateLimiter",
+          },
+        ],
+      },
+      "ratelimits": [
+        {
+          "name": "CREATE_LIMITER",
+          "namespace_id": "4001",
+          "simple": { "limit": 10, "period": 60 },
+        },
+        {
+          "name": "ANSWER_LIMITER",
+          "namespace_id": "4002",
+          "simple": { "limit": 30, "period": 60 },
+        },
+      ],
+    },
+  },
+}

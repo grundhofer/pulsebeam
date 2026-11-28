@@ -1,0 +1,591 @@
+{
+  "app": {
+    "title": "{{view}} · {{app}}",
+    "skip": "Zum Inhalt"
+  },
+  "nav": {
+    "label": "Seiten",
+    "start": "Start",
+    "teams": "Meine Teams",
+    "settings": "Einstellungen"
+  },
+  "common": {
+    "back": "Zurück",
+    "cancel": "Abbrechen",
+    "close": "Schließen",
+    "undo": "Rückgängig",
+    "missing": "{{label}} fehlt.",
+    "tooLong": "{{label}} ist zu lang. Höchstens {{max}} Zeichen.",
+    "retry": "Noch mal versuchen",
+    "discard": "Verwerfen",
+    "optional": "(optional)",
+    "toServer": "Geht an den Server von {{app}} in der EU."
+  },
+  "more": {
+    "label": "Mehr",
+    "theme": "Hell oder Dunkel",
+    "system": "Wie das System",
+    "light": "Hell",
+    "dark": "Dunkel",
+    "systemIsOn": "Hell oder Dunkel folgt dem System.",
+    "lightIsOn": "Hell ist an.",
+    "darkIsOn": "Dunkel ist an.",
+    "tone": "Farbton",
+    "cool": "Kühl",
+    "warm": "Warm",
+    "coolIsOn": "Farbton Kühl ist an.",
+    "warmIsOn": "Farbton Warm ist an.",
+    "language": "Sprache"
+  },
+  "commands": {
+    "label": "Befehle",
+    "search": "Befehl oder Einstellung suchen",
+    "places": "Orte",
+    "look": "Darstellung",
+    "warm": "Farbton Warm",
+    "move": "wechseln",
+    "run": "ausführen",
+    "close": "schließen",
+    "none": "Kein Befehl passt zu „{{query}}“.",
+    "keys": {
+      "shown": {
+        "Mod": "Strg",
+        "Enter": "Eingabe",
+        "Escape": "Esc"
+      },
+      "spoken": {
+        "Mod": "Befehl",
+        "Enter": "Eingabe",
+        "Escape": "Escape",
+        "Up": "Pfeil nach oben",
+        "Down": "Pfeil nach unten"
+      },
+      "spokenOther": {
+        "Mod": "Steuerung"
+      }
+    }
+  },
+  "start": {
+    "title": "Start",
+    "continue": "Weiter zu „{{name}}“",
+    "all": "Alle Teams auf diesem Gerät"
+  },
+  "landing": {
+    "tab": "Anonymer Team-Check",
+    "claim": "Wie geht es deinem Team wirklich?",
+    "lede": "Ein kurzer Puls in jedem Sprint und ein geführter Check im Quartal, anonym und ohne Konto. {{app}} zeigt zuerst, wo ihr euch uneinig seid.",
+    "ctaHint": "Kein Konto nötig. Du legst ein Team an und teilst den Link.",
+    "description": "Ein Team hat einen festen Link. Wer ihn hat, beantwortet den Puls in zwei Minuten, wann es passt, oder macht den Check im Call mit. Einzelne Antworten speichert der Server nie dauerhaft, nur die Summen, und erst ab drei Antworten.",
+    "trust": {
+      "anonymous": "Keine Antwort steht je an einem Namen",
+      "account": "Kein Konto, auch nicht für die Moderation",
+      "where": "Gespeichert in der EU",
+      "tracking": "Keine Analyse-Skripte, keine Cookies"
+    },
+    "preview": {
+      "label": "Beispiel: ein Team-Raum",
+      "caption": "Beispieldaten",
+      "team": "Team Nord · Team-Check",
+      "state": "Puls läuft bis Donnerstag, 12 Uhr",
+      "here": "4 von 7 haben geantwortet",
+      "uneinig": "Uneinig",
+      "card1": "Offen reden",
+      "card1meta": "3× gut, 3× schlecht",
+      "card2": "Tempo",
+      "card2meta": "6× geht so"
+    },
+    "howTitle": "So läuft es",
+    "howRoles": "Eine Person moderiert, alle anderen kommen über den Link dazu, ohne Namen.",
+    "steps": {
+      "make": {
+        "title": "1. Team anlegen und Link teilen",
+        "text": "Du gibst dem Team einen Namen, wählst den Team-Check oder den DevEx-Check und teilst den Link."
+      },
+      "pulse": {
+        "title": "2. Puls in jedem Sprint",
+        "text": "Fünf Fragen, zwei Minuten, wann es jedem passt. Das Ergebnis kommt zur Frist, ab drei Antworten. Eine Kalenderdatei erinnert an den Takt."
+      },
+      "check": {
+        "title": "3. Check im Quartal",
+        "text": "Karte für Karte wählen alle verdeckt, dann wird aufgedeckt und über die uneinigste Karte gesprochen. Alles landet im selben Verlauf."
+      }
+    },
+    "whyTitle": "Warum {{app}}",
+    "why": {
+      "disagree": {
+        "title": "Uneinigkeit statt Durchschnitt",
+        "text": "„3× gut, 3× schlecht“ steht vor „6× geht so“, obwohl beide denselben Mittelwert haben."
+      },
+      "anonymous": {
+        "title": "Anonym, weil der Server es so baut",
+        "text": "Kein Konto, keine Namen an Antworten, nichts unter drei Antworten."
+      },
+      "rhythm": {
+        "title": "Zwei Takte an einem Link",
+        "text": "Der Puls ist die Gewohnheit, der Check das Ereignis. Beide füllen denselben Verlauf."
+      },
+      "devex": {
+        "title": "Auch für Entwicklerteams",
+        "text": "Der DevEx-Check fragt nach Fokus, Wartezeiten, Code und Ausliefern."
+      }
+    },
+    "faqTitle": "Fragen und Antworten",
+    "faqGroups": {
+      "basics": "Grundlagen",
+      "privacy": "Anonymität und Daten"
+    },
+    "faq": {
+      "cost": {
+        "q": "Was kostet {{app}}?",
+        "a": "Nichts. {{app}} ist ein privates Projekt ohne Werbung."
+      },
+      "account": {
+        "q": "Brauche ich ein Konto?",
+        "a": "Nein, niemand braucht eines. Wer ein Team anlegt, moderiert es aus seinem Browser; ein Moderationslink nimmt das Recht auf ein anderes Gerät mit."
+      },
+      "catalogues": {
+        "q": "Welche Fragen stellt {{app}}?",
+        "a": "Zwei Kataloge: der Team-Check mit zehn Karten zu Ziel, Tempo, Zusammenarbeit und Belastung, und der DevEx-Check mit acht Karten zu Fokus, Rückmeldung, Code und Ausliefern."
+      },
+      "small": {
+        "q": "Ab wie vielen Personen ergibt es Sinn?",
+        "a": "Ergebnisse gibt es erst ab drei Antworten. Unter fünf Personen können Kolleginnen und Kollegen trotzdem auf Einzelne schließen, wenn sie ihre eigene Antwort kennen. {{app}} sagt das beim Anlegen."
+      },
+      "anonymous": {
+        "q": "Wie anonym ist es wirklich?",
+        "a": "Keine Antwort hängt an einem Namen, auch nicht für die Moderation. Einzelne Antworten speichert der Server nie dauerhaft, nur die Summen. Zwischenstände gibt es nicht, nur die Zahl der Antworten.",
+        "more": "Alle Garantien und Grenzen"
+      },
+      "where": {
+        "q": "Wo liegen die Daten?",
+        "a": "In einem Rechenzentrum von Cloudflare in der EU. Die Verbindung kann an einem näheren Standort ankommen; Einzelheiten stehen in der Datenschutzerklärung."
+      },
+      "howLong": {
+        "q": "Wie lange bleibt ein Team?",
+        "a": "Bis 180 Tage nach der letzten Nutzung. Die Moderation kann es jederzeit löschen."
+      }
+    },
+    "closingTitle": "Bereit für den ersten Puls?",
+    "closingText": "Lege ein Team an und teile den Link. Mehr braucht es nicht.",
+    "cataloguesTitle": "Zwei Kataloge",
+    "cataloguesLead": "Jede Karte hat zwei Pole. Der Puls fragt fünf davon, der Check alle.",
+    "catalogueLink": "Alle Karten des {{name}}s"
+  },
+  "teams": {
+    "title": "Meine Teams",
+    "emptyTitle": "Noch keine Teams",
+    "emptyText": "Ein Team steht hier, sobald du es angelegt oder seinen Raum geöffnet hast.",
+    "onDevice_one": "1 Team auf diesem Gerät.",
+    "onDevice_other": "{{count}} Teams auf diesem Gerät.",
+    "visited": "Zuletzt am {{date}}",
+    "visitedAdmin": "Zuletzt am {{date}} · du moderierst",
+    "more": "Mehr zu „{{name}}“",
+    "remove": "Aus der Liste entfernen",
+    "removeTitle": "Team aus der Liste entfernen?",
+    "removeText": "„{{name}}“ verschwindet aus der Liste dieses Geräts. Das Team selbst bleibt, wie es ist.",
+    "removeTextAdmin": "„{{name}}“ verschwindet aus der Liste dieses Geräts. Das Team selbst bleibt, wie es ist, aber dieses Gerät moderiert es danach nicht mehr.",
+    "removeConfirm": "Entfernen"
+  },
+  "new": {
+    "title": "Team anlegen",
+    "submit": "Team anlegen",
+    "name": "Name des Teams",
+    "nameHelp": "Etwa „Team Nord“. Alle mit dem Link sehen ihn.",
+    "catalogue": "Fragenkatalog",
+    "size": "Teamgröße",
+    "sizeHelp": "Wie viele Personen im Team sind, {{min}} bis {{max}}. Daran misst {{app}} später die Zahl der Antworten.",
+    "sizeWrong": "Die Teamgröße muss zwischen {{min}} und {{max}} liegen.",
+    "small": "Bei weniger als {{count}} Personen können Kolleginnen und Kollegen aus drei Antworten auf Einzelne schließen. {{app}} zeigt nichts unter drei Antworten.",
+    "making": "Team wird angelegt …",
+    "limited": "Von hier wurden gerade zu viele Teams angelegt. Deine Angaben sind noch da; versuch es in einer Minute noch mal.",
+    "spent": "Heute sind alle Teams vergeben. Ab {{time}} Uhr geht es weiter. Deine Angaben sind noch da.",
+    "failed": "Das Team ließ sich nicht anlegen. Deine Angaben sind noch da; prüf die Verbindung und versuch es noch mal.",
+    "unsavedTitle": "Angaben verwerfen?",
+    "unsavedText": "Das Team ist noch nicht angelegt. Wenn du jetzt gehst, sind die Angaben weg."
+  },
+  "team": {
+    "title": "Team",
+    "opening": "Team-Raum wird geöffnet …",
+    "unknownTitle": "Unbekanntes Team",
+    "unknownText": "Dieses Team gibt es nicht. Vielleicht wurde es gelöscht, oder der Link ist unvollständig.",
+    "failedText": "Der Team-Raum ließ sich nicht öffnen. Prüf die Verbindung.",
+    "deletedTitle": "Team gelöscht",
+    "deletedText": "Dieses Team wurde gelöscht. Was dazu gespeichert war, ist entfernt.",
+    "fullTitle": "Team-Raum voll",
+    "fullText": "Im Team-Raum sind gerade {{count}} Personen, mehr gehen nicht. Versuch es später noch mal.",
+    "copyLink": "Link kopieren",
+    "copied": "Kopiert",
+    "copyFailed": "Kopieren ging nicht",
+    "copyAdminLink": "Moderationslink kopieren",
+    "adminLinkCopied": "Moderationslink kopiert. Wer ihn hat, moderiert dieses Team und kann es löschen: Gib ihn nur weiter, wenn jemand mit dir moderieren soll.",
+    "state": "Stand des Teams",
+    "noRound": "Noch keine Runde",
+    "here_one": "1 Person ist gerade da",
+    "here_other": "{{count}} Personen sind gerade da",
+    "facts_one": "{{catalogue}} · 1 Person im Team",
+    "facts_other": "{{catalogue}} · {{count}} Personen im Team",
+    "memberNext": "Sobald die Moderation einen Puls oder einen Check startet, machst du hier mit.",
+    "adminNext": "Teile den Link mit deinem Team und starte einen Puls oder einen Check.",
+    "connecting": "Verbindung wird aufgebaut …",
+    "offline": "Keine Verbindung. Sobald sie wieder da ist, geht es weiter.",
+    "outdated": "Es gibt eine neue Fassung von {{app}}. Lade die Seite neu.",
+    "reload": "Neu laden",
+    "cardsTitle": "Die Karten des {{catalogue}}s",
+    "cardsLead": "Jede Karte hat zwei Pole. Der Puls fragt die fünf markierten.",
+    "pulseMark": "im Puls",
+    "good": "Gut:",
+    "bad": "Schlecht:",
+    "moderation": "Moderation",
+    "moderationText": "Du moderierst dieses Team. Es löscht sich am {{date}}, wenn es bis dahin niemand nutzt.",
+    "keep": "Behalten",
+    "kept": "Das Team bleibt bis {{date}}.",
+    "delete": "Team löschen",
+    "deleteTitle": "Team löschen?",
+    "deleteText": "„{{name}}“ wird für alle gelöscht. Das lässt sich nicht rückgängig machen.",
+    "deleteConfirm": "Löschen",
+    "small": "Bei weniger als {{count}} Personen können Kolleginnen und Kollegen aus drei Antworten auf Einzelne schließen.",
+    "reject": {
+      "NOT_ADMIN": "Das darf nur die Moderation.",
+      "INVALID": "Das ging nicht. Lade die Seite neu und versuch es noch mal.",
+      "RATE_LIMIT": "Zu viel auf einmal. Warte einen Moment und versuch es noch mal.",
+      "LOST": "Das ging verloren, während keine Verbindung war. Versuch es noch mal.",
+      "ROUND_OPEN": "Es läuft schon eine Runde. Beende sie, bevor du eine neue startest.",
+      "UNKNOWN_CARD": "Diese Karten gibt es im Katalog des Teams nicht. Lade die Seite neu.",
+      "NO_ROUND": "Diese Runde gibt es nicht mehr. Lade die Seite neu.",
+      "ROUND_LIMIT": "Dieses Team hat schon so viele Runden, wie es aufheben kann.",
+      "NOT_NOW": "Der Check steht inzwischen woanders. Die Ansicht ist jetzt aktuell.",
+      "ACTION_LIMIT": "Dieser Check hat schon drei Maßnahmen.",
+      "NO_ACTION": "Diese Maßnahme gibt es nicht mehr."
+    },
+    "dismiss": "Schließen"
+  },
+  "pulse": {
+    "running": "Puls läuft bis {{when}}",
+    "answered_one": "1 von {{size}} hat geantwortet",
+    "answered_other": "{{count}} von {{size}} haben geantwortet",
+    "overCount": "Mehr Antworten als Personen im Team: Vielleicht hat jemand doppelt geantwortet, oder die Teamgröße stimmt nicht mehr.",
+    "youAnswered": "Du hast geantwortet. Bis zur Frist kannst du deine Antwort ändern.",
+    "notYet": "Du hast noch nicht geantwortet. Es dauert etwa zwei Minuten.",
+    "adminRunning": "Das Ergebnis erscheint zur Frist, wenn mindestens drei geantwortet haben. Du kannst den Puls auch früher schließen.",
+    "lastClosed": "Letzter Puls vom {{date}}",
+    "lastNote_one": "1 Antwort",
+    "lastNote_other": "{{count}} Antworten",
+    "mostSplit": "Am uneinigsten: {{card}}",
+    "allAgreed": "Bei allen Karten war das Team sich einig.",
+    "discarded": "Zu wenige Antworten, nichts gespeichert",
+    "discardedNote": "Der letzte Puls hatte weniger als drei Antworten. Darum zeigt PulseBeam nichts und hat nichts aufgehoben.",
+    "openResult": "Ergebnis ansehen",
+    "answer": "Puls beantworten",
+    "change": "Antwort ändern",
+    "start": "Puls starten",
+    "close": "Jetzt schließen",
+    "answerSelf": "Selbst antworten",
+    "changeSelf": "Eigene Antwort ändern",
+    "closeTitle": "Puls jetzt schließen?",
+    "closeText": "Der Puls endet jetzt. Alle sehen die Summen, die einzelnen Antworten werden gelöscht.",
+    "closeTextFew_one": "Bisher hat erst 1 Person geantwortet. Unter drei Antworten zeigt PulseBeam nichts und hebt nichts auf.",
+    "closeTextFew_other": "Bisher haben erst {{count}} geantwortet. Unter drei Antworten zeigt PulseBeam nichts und hebt nichts auf.",
+    "closeConfirm": "Schließen",
+    "rounds": "Runden",
+    "roundRow": "Puls vom {{date}}",
+    "roundMeta_one": "1 Antwort",
+    "roundMeta_other": "{{count}} Antworten",
+    "roundDiscarded": "Zu wenige Antworten, nichts gespeichert",
+    "levels": {
+      "good": "Gut",
+      "meh": "Geht so",
+      "bad": "Schlecht"
+    },
+    "spread": {
+      "agreed": "einig",
+      "mixed": "gemischt",
+      "split": "uneinig"
+    },
+    "trend": {
+      "better": "besser als zuletzt",
+      "same": "wie zuletzt",
+      "worse": "schlechter als zuletzt",
+      "first": "zum ersten Mal gefragt"
+    },
+    "flowTitle": "Puls beantworten",
+    "step": "Frage {{n}} von {{count}}",
+    "next": "Weiter: Frage {{n}}",
+    "previous": "Zurück",
+    "submit": "Absenden",
+    "sending": "Wird gesendet …",
+    "choose": "Wähl eine der drei Stufen.",
+    "question": "Wie steht es um „{{card}}“?",
+    "anonymous": "Anonym: Deine Antwort hängt an keinem Namen, und Ergebnisse gibt es erst ab drei Antworten.",
+    "thanksTitle": "Danke",
+    "thanksText": "Deine Antwort ist angekommen. Das Ergebnis erscheint am {{when}}, wenn mindestens drei geantwortet haben.",
+    "backToTeam": "Zurück zum Team",
+    "noPulse": "Gerade läuft kein Puls.",
+    "noPulseText": "Der Puls ist vorbei, oder die Moderation hat noch keinen gestartet.",
+    "error": {
+      "closed": "Dieser Puls ist schon geschlossen. Deine Antwort zählt nicht mehr.",
+      "invalid": "Die Antwort passt nicht zu diesem Puls. Lade die Seite neu.",
+      "full": "Dieser Puls nimmt keine Antworten mehr an.",
+      "limited": "Zu viele Antworten von diesem Anschluss. Warte eine Minute und versuch es noch mal.",
+      "failed": "Senden ging nicht. Prüf die Verbindung und versuch es noch mal."
+    },
+    "startTitle": "Puls starten",
+    "days": "Läuft",
+    "daysOption_one": "1 Tag",
+    "daysOption_other": "{{count}} Tage",
+    "daysHelp": "Der Puls endet zur nächsten vollen Stunde danach: {{when}}.",
+    "cards": "Fragen",
+    "cardsHelp": "Höchstens {{max}}. Vorgewählt sind die Karten des Pulses.",
+    "cardsMissing": "Wähl mindestens eine Frage.",
+    "cardsFull": "Mehr als {{max}} Fragen gehen nicht. Nimm erst eine andere heraus.",
+    "onlyAdmin": "Einen Puls startet die Moderation.",
+    "alreadyRunning": "Es läuft schon ein Puls.",
+    "resultTitle": "Ergebnis",
+    "resultHead": "Puls vom {{date}}",
+    "resultNote_one": "1 Antwort · die uneinigsten Karten zuerst",
+    "resultNote_other": "{{count}} Antworten · die uneinigsten Karten zuerst",
+    "counts": "{{good}} gut, {{meh}} geht so, {{bad}} schlecht",
+    "share": "{{level}}: {{count}}",
+    "markdown": "Als Markdown sichern",
+    "unknownRound": "Diese Runde gibt es nicht.",
+    "unknownRoundText": "Vielleicht läuft sie noch, oder der Link ist unvollständig.",
+    "discardedTitle": "Zu wenige Antworten",
+    "md": {
+      "title": "{{team}} · Puls vom {{date}}",
+      "answers_one": "1 Antwort, die uneinigsten Karten zuerst.",
+      "answers_other": "{{count}} Antworten, die uneinigsten Karten zuerst.",
+      "from": "Aus PulseBeam: nur Summen, keine einzelnen Antworten."
+    }
+  },
+  "check": {
+    "title": "Check",
+    "tab": "Check · {{team}}",
+    "start": "Check starten",
+    "startTitle": "Check im Quartal",
+    "startText": "Ein geführter Check mit allen {{count}} Karten des Katalogs: Alle wählen verdeckt, dann deckst du gemeinsam auf. Am besten im Call oder im Raum, mit etwa 45 Minuten Zeit.",
+    "startBlocked": "Solange ein Puls läuft, kann kein Check starten.",
+    "go": "Zum Check",
+    "running": "Check läuft · Karte {{n}} von {{count}}",
+    "runningNote": "Alle wählen verdeckt, die Moderation deckt jede Karte gemeinsam auf.",
+    "state": "Karte {{n}} von {{count}} · {{chosen}} von {{here}} haben gewählt",
+    "revealedSplit": "Aufgedeckt: {{spread}}",
+    "revealedFew": "Aufgedeckt: zu wenige Stimmen",
+    "here_one": "1 Person ist da",
+    "here_other": "{{count}} Personen sind da",
+    "names": "Mit Namen: {{names}}",
+    "chooseLegend": "Wie steht es um „{{card}}“?",
+    "secret": "Deine Wahl sieht niemand. Aufgedeckt werden nur die Summen, und erst ab drei Stimmen.",
+    "yourChoice": "Deine Wahl: {{level}}. Bis zum Aufdecken kannst du sie ändern.",
+    "waitReveal": "Die Moderation deckt auf, wenn alle gewählt haben.",
+    "few": "Zu wenige Stimmen",
+    "fewText": "Unter drei Stimmen zeigt PulseBeam nichts und hebt nichts auf.",
+    "announce": "Aufgedeckt: {{good}} gut, {{meh}} geht so, {{bad}} schlecht, {{spread}}",
+    "announceFew": "Aufgedeckt: zu wenige Stimmen",
+    "reveal": "Aufdecken",
+    "next": "Nächste Karte",
+    "end": "Check beenden",
+    "skip": "Karte überspringen",
+    "shortcuts": "Tasten: A deckt auf, N zeigt die nächste Karte.",
+    "endTitle": "Check beenden?",
+    "endText": "Der Check endet jetzt. Es bleiben die Summen der aufgedeckten Karten mit mindestens drei Stimmen und die Maßnahmen.",
+    "endConfirm": "Beenden",
+    "action": "Maßnahme zu dieser Karte",
+    "actionHelp": "Höchstens {{max}} je Check, je Karte eine. Leer lassen und sichern nimmt sie wieder weg.",
+    "actionSave": "Maßnahme festhalten",
+    "actionNoted": "Festgehalten: {{text}}",
+    "actionLimit": "Dieser Check hat schon {{max}} Maßnahmen. Nimm eine weg, um eine andere festzuhalten.",
+    "nameTitle": "Dein Name im Check",
+    "nameHelp": "Freiwillig. Die anderen sehen nur, wer da ist, nie, wer was gewählt hat. Gespeichert wird der Name nicht.",
+    "nameLabel": "Name",
+    "nameSave": "Zeigen",
+    "nameShown": "Du bist hier als „{{name}}“ zu sehen.",
+    "nameRemove": "Name wieder ausblenden",
+    "none": "Gerade läuft kein Check.",
+    "noneText": "Der Check ist vorbei, oder die Moderation hat noch keinen gestartet.",
+    "lastClosed": "Letzter Check vom {{date}}",
+    "roundRow": "Check vom {{date}}",
+    "resultHead": "Check vom {{date}}",
+    "fewCards": "Zu wenige Stimmen: {{cards}}",
+    "actions": "Maßnahmen",
+    "actionsLead": "Was die Checks beschlossen haben. Abhaken kann jede und jeder im Team.",
+    "actionDone": "Erledigt",
+    "actionFrom": "{{card}} · Check vom {{date}}",
+    "md": {
+      "title": "{{team}} · Check vom {{date}}"
+    }
+  },
+  "settings": {
+    "title": "Einstellungen",
+    "motion": "Bewegung immer reduzieren",
+    "motionHelp": "Neues erscheint dann ohne Bewegung, es wird nur eingeblendet. Gilt auch, wenn das Gerät Bewegung zulässt.",
+    "about": "Über",
+    "version": "Version",
+    "sender": "Ein Werkzeug von",
+    "senderName": "sebaro",
+    "storage": "Ablage",
+    "storageValue": "Teams, die du angelegt oder geöffnet hast, und deine Moderationsrechte: im Speicher des Browsers auf diesem Gerät. Was zu einem Team gehört: auf dem Server von {{app}} in der EU, bis 180 Tage nach der letzten Nutzung"
+  },
+  "licences": {
+    "title": "Lizenzen",
+    "text": "{{app}} enthält diese freie Software und diese Schriften.",
+    "texts": "Alle Lizenztexte als Textdatei"
+  },
+  "legal": {
+    "imprint": "Impressum",
+    "privacy": "Datenschutz",
+    "accessibility": "Barrierefreiheit",
+    "draft": "Entwurf: Markierte Angaben fehlen noch, und der Betreiber hat diese Fassung noch nicht freigegeben.",
+    "asOf": "Stand: {{date}}"
+  },
+  "footer": {
+    "copyright": "© {{year}} {{app}}",
+    "github": "GitHub",
+    "source": "Quelltext der laufenden Version"
+  },
+  "notFound": {
+    "title": "Unbekannte Adresse",
+    "text": "Unter dieser Adresse liegt nichts.",
+    "link": "Zum Start"
+  },
+  "error": {
+    "title": "Fehler",
+    "text": "Diese Ansicht ließ sich nicht anzeigen. Lade die Seite noch einmal.",
+    "retry": "Noch mal versuchen"
+  },
+  "history": {
+    "title": "Verlauf",
+    "tab": "Verlauf · {{team}}",
+    "state_one": "1 Runde seit {{date}}",
+    "state_other": "{{count}} Runden seit {{date}}",
+    "kept_one": "Davon 1 mit Ergebnis. Runden mit weniger als drei Antworten stehen als „zu wenige“ darin.",
+    "kept_other": "Davon {{count}} mit Ergebnis. Runden mit weniger als drei Antworten stehen als „zu wenige“ darin.",
+    "lead": "Jede Frage über alle Runden, die neueste links. Je Runde die Zahlen gut · geht so · schlecht und die Streuung. Nur Summen.",
+    "emptyTitle": "Noch kein Verlauf",
+    "emptyText": "Der Verlauf zeigt jede Frage über alle Runden, Puls und Check zusammen. Er beginnt, sobald die erste Runde vorbei ist.",
+    "table": "Verlauf je Frage",
+    "question": "Frage",
+    "few": "zu wenige",
+    "none": "nicht gefragt",
+    "unasked": "Noch nie gefragt: {{cards}}",
+    "actionsLead": "Was die Checks beschlossen haben, mit dem Stand von heute.",
+    "actionOpen": "Offen",
+    "markdown": "Verlauf als Markdown sichern",
+    "open": "Verlauf ansehen",
+    "md": {
+      "title": "{{team}} · Verlauf",
+      "lead_one": "1 Runde seit {{date}}, die neueste zuerst.",
+      "lead_other": "{{count}} Runden seit {{date}}, die neueste zuerst.",
+      "line": "{{round}}: {{counts}} · {{spread}}",
+      "few": "{{round}}: zu wenige Antworten, nichts gespeichert"
+    }
+  },
+  "cadence": {
+    "section": "Takt",
+    "title": "Takt des Pulses",
+    "rhythm_one": "Jede Woche am {{weekday}} um {{time}}",
+    "rhythm_other": "Alle {{count}} Wochen am {{weekday}} um {{time}}",
+    "zone": "Zeitzone {{zone}}",
+    "next": "Nächster Puls: {{when}}",
+    "lead": "Eine Erinnerung im Kalender mit dem Team-Link. Der Puls startet nicht von selbst: Die Moderation startet ihn.",
+    "noneAdmin": "Noch kein Takt. Mit einem Takt bekommt das Team eine Kalenderdatei mit dem Team-Link als Serientermin.",
+    "calendar": "Kalenderdatei sichern",
+    "calendarHelp": "Ein Serientermin für Apple Kalender, Google Kalender oder Outlook. Ändert sich der Takt, die Datei neu sichern.",
+    "set": "Takt festlegen",
+    "change": "Takt ändern",
+    "weekday": "Wochentag",
+    "every": "Wie oft",
+    "everyOption_one": "Jede Woche",
+    "everyOption_other": "Alle {{count}} Wochen",
+    "time": "Uhrzeit",
+    "timeHelp": "In der Zeitzone {{zone}}. Der erste Termin: {{when}}.",
+    "timeMissing": "Uhrzeit fehlt.",
+    "remove": "Takt entfernen",
+    "save": "Sichern",
+    "onlyAdmin": "Den Takt legt die Moderation fest.",
+    "ics": {
+      "summary": "PulseBeam: Puls von {{team}}",
+      "description": "Zeit für den Puls von {{team}}. Die Moderation startet ihn, alle antworten über den Team-Link: {{link}}",
+      "alarm": "Puls von {{team}}"
+    }
+  },
+  "public": {
+    "catalogue": {
+      "tab": "{{name}}: alle Karten und ihre Pole",
+      "description": "Der {{name}} von {{app}}: {{count}} Karten mit je zwei Polen, fünf davon im Puls. Anonym, ohne Konto, Ergebnisse erst ab drei Antworten.",
+      "lead": "Jede Karte hat zwei Pole: wie es aussieht, wenn es gut läuft, und wie, wenn nicht. Alle wählen anonym „gut“, „geht so“ oder „schlecht“.",
+      "cardsTitle": "Die {{count}} Karten",
+      "useTitle": "So nutzt ihr den {{name}}",
+      "usePulse": "Im Puls fragt {{app}} fünf Karten: {{cards}}. Alle antworten in zwei Minuten, wann es ihnen passt.",
+      "useCheck": "Im Check geht ihr alle {{count}} Karten live durch, im Call oder im Raum: Alle wählen verdeckt, dann deckt die Moderation auf, und ihr sprecht über die Karte.",
+      "useResult": "Ein Ergebnis gibt es erst ab drei Antworten. Die Karten, bei denen ihr euch am wenigsten einig seid, stehen oben.",
+      "otherTitle": "Der andere Katalog",
+      "otherLink": "Zum {{name}}",
+      "start": "Team mit dem {{name}} anlegen",
+      "startNote": "Kein Konto nötig. Den Katalog wählst du beim Anlegen; danach bleibt er fest."
+    },
+    "anonymity": {
+      "title": "Wie {{app}} anonym bleibt",
+      "tab": "Anonymität",
+      "footer": "Anonymität",
+      "description": "Was der Server von {{app}} garantiert, damit keine Antwort an einer Person hängt, und was er nicht garantieren kann.",
+      "lead": "{{app}} verspricht Anonymität nicht nur: Der Server ist so gebaut. Hier steht, was er garantiert, und was er nicht garantieren kann.",
+      "guaranteesTitle": "Was der Server garantiert",
+      "guarantees": {
+        "names": {
+          "title": "Keine Antwort an einem Namen",
+          "text": "Es gibt keine Konten und keine E-Mail-Adressen. Einen Namen muss niemand angeben. Wer im Check freiwillig einen zeigt, steht damit nur in der Liste der Anwesenden, nie neben einer Wahl, und gespeichert wird der Name nicht."
+        },
+        "check": {
+          "title": "Im Check keine einzelne Stimme auf dem Server",
+          "text": "Eine Stimme im Check liegt nur bei der offenen Verbindung der Person, bis die Moderation die Karte aufdeckt. Dann zählt der Server, behält die Summe und verwirft die Stimmen. In der Datenbank steht nie eine einzelne Stimme."
+        },
+        "pulse": {
+          "title": "Im Puls einzelne Antworten nur bis zum Schluss",
+          "text": "Eine Antwort auf einen Puls liegt auf dem Server, bis der Puls endet: unter einem Prüfwert statt unter einem Namen, damit eine zweite Antwort aus demselben Browser die erste ersetzt. Zum Schluss werden die Antworten gelöscht, es bleiben die Summen."
+        },
+        "progress": {
+          "title": "Keine Zwischenstände",
+          "text": "Solange eine Runde läuft, sieht niemand, wie gewählt wurde, auch die Moderation nicht. Zu sehen ist nur, wie viele schon geantwortet haben."
+        },
+        "threshold": {
+          "title": "Unter drei Antworten nichts",
+          "text": "Haben weniger als drei geantwortet, zeigt {{app}} kein Ergebnis und speichert keins, für niemanden."
+        },
+        "moderation": {
+          "title": "Die Moderation sieht nicht mehr",
+          "text": "Die Moderation steuert den Ablauf: Sie startet eine Runde, deckt auf und schließt. Sie sieht dieselben Zahlen wie alle anderen."
+        },
+        "data": {
+          "title": "Wenig Daten, in der EU",
+          "text": "Gespeichert werden der Name des Teams, sein Katalog, seine Größe, sein Takt, die Summen der Runden und die Maßnahmen. Sie liegen bei Cloudflare in der EU. Es gibt keine Cookies und keine Analyse."
+        },
+        "deletion": {
+          "title": "Ein Team geht wieder",
+          "text": "Ein Team löscht sich 180 Tage nach der letzten Nutzung von selbst, und die Moderation kann es jederzeit löschen. Danach hält {{app}} nichts mehr davon; nur die Sicherung von Cloudflare kann es noch einige Tage enthalten."
+        }
+      },
+      "limitsTitle": "Was er nicht garantieren kann",
+      "limits": {
+        "small": {
+          "title": "Kleine Teams",
+          "text": "Bei drei Antworten und „2× gut, 1× schlecht“ wissen die beiden, die „gut“ gewählt haben, wer „schlecht“ gewählt hat. Die Schwelle schützt vor der Moderation und vor Fremden, nicht vor dem Rechnen derer, die ihre eigene Antwort kennen. Unter fünf Personen sagt {{app}} das beim Anlegen."
+        },
+        "twice": {
+          "title": "Ein zweiter Browser",
+          "text": "Wer aus einem zweiten Browser oder von einem zweiten Gerät antwortet, zählt doppelt. {{app}} merkt das nicht, sagt aber, wenn mehr Antworten kommen, als das Team Personen hat."
+        },
+        "link": {
+          "title": "Der Link ist das Recht",
+          "text": "Wer den Link des Teams hat, kann antworten und sieht die Summen und den Verlauf. Gebt ihn nur im Team weiter."
+        },
+        "talk": {
+          "title": "Was ihr sagt",
+          "text": "Im Check sprecht ihr über die Ergebnisse. Was dabei gesagt wird, ist so anonym wie jedes Gespräch: gar nicht."
+        }
+      },
+      "legalTitle": "Keine Rechtsberatung",
+      "legal": "Diese Seite beschreibt, was die Software tut. Sie ist keine Rechtsberatung. Ob ein Betriebsrat mitbestimmen muss, wenn ein Team {{app}} nutzt, entscheidet nicht das Werkzeug, sondern die Lage in eurem Betrieb.",
+      "privacy": "Was genau gespeichert wird, wo und wie lange, steht in der Datenschutzerklärung.",
+      "privacyLink": "Zur Datenschutzerklärung"
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "name": "pulsebeam",
+  "private": true,
+  "description": "PulseBeam: an anonymous team check without accounts. The workspace of the web app, the worker, their shared rules and the question catalogues.",
+  "license": "AGPL-3.0-or-later",
+  "type": "module",
+  "packageManager": "pnpm@11.0.9",
+  "engines": {
+    "node": ">=22.22"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @pulsebeam/web dev",
+    "build": "pnpm --filter @pulsebeam/web build",
+    "lint": "eslint apps/worker packages/shared packages/catalogs",
+    "format": "prettier --write apps/worker packages/shared packages/catalogs eslint.config.js",
+    "format:check": "prettier --check apps/worker packages/shared packages/catalogs eslint.config.js",
+    "check": "pnpm --filter @pulsebeam/shared --filter @pulsebeam/catalogs --filter @pulsebeam/worker check",
+    "test": "pnpm --filter @pulsebeam/shared --filter @pulsebeam/catalogs --filter @pulsebeam/worker test",
+    "checks": "pnpm lint && pnpm format:check && pnpm check && pnpm test && pnpm --filter @pulsebeam/web checks"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "eslint": "10.14.0",
+    "prettier": "3.10.1",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.72.2"
+  },
+  "prettier": {
+    "printWidth": 120
+  }
+}

@@ -1,0 +1,26 @@
+# Header rules of Cloudflare's static assets (the file itself is not served). They are matched against the path of
+# the REQUEST and hold for the answers of the single-page fallback too: /t/<id> has no file of its own, is answered
+# with index.html and still gets these lines. They do NOT hold for what the Worker answers itself: /api/* runs the
+# Worker first, and its noindex is set in apps/worker/src/index.ts. tests/worker.spec.ts reads them back from the
+# built app. From IdeaBeam's file, there from FokusBeam's, RetroBeam's and the starter's recipe (docs/HERKUNFT.md).
+
+# The same policy as the <meta> in index.html (src/headers.test.ts keeps the two equal; a browser applies both).
+# frame-ancestors works only as a header: the app is never shown inside another page.
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; frame-ancestors 'none'
+  Referrer-Policy: no-referrer
+  X-Content-Type-Options: nosniff
+
+# Files with their content's hash in the name never change.
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# A team's address is its capability. One that was posted in public must never show up in a search index. Team.tsx
+# adds a robots meta tag as well; this header is the half a crawler sees without running the script.
+/t/*
+  X-Robots-Tag: noindex
+
+# A workers.dev address is where the product runs while it has no domain of its own, and where every test copy
+# runs: none of them belongs in a search index. Once the product has a domain, its start page there is indexed.
+https://:worker.:subdomain.workers.dev/*
+  X-Robots-Tag: noindex

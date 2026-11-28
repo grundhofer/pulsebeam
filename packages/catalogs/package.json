@@ -1,0 +1,22 @@
+{
+  "name": "@pulsebeam/catalogs",
+  "private": true,
+  "description": "PulseBeam: the question catalogues (Team-Check, DevEx-Check) as data, in German and English.",
+  "license": "AGPL-3.0-or-later",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "check": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@pulsebeam/shared": "workspace:*"
+  },
+  "devDependencies": {
+    "typescript": "6.0.3",
+    "vitest": "5.1.0"
+  }
+}
