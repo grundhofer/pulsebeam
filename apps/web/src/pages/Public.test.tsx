@@ -1,4 +1,4 @@
-import { act, fireEvent, screen } from "@testing-library/react";
+import { act, fireEvent, screen, waitFor } from "@testing-library/react";
 import { expect, test } from "vitest";
 import { CATALOGUES, pulseCards } from "@pulsebeam/catalogs";
 import i18n from "../i18n";
@@ -53,7 +53,7 @@ test("the address decides the language: the English page in a German app, withou
   expect(i18n.language).toBe("de");
   fireEvent.click(german!);
   expect(await screen.findByRole("heading", { level: 1, name: "DevEx-Check" })).toBeTruthy();
-  expect(document.documentElement.lang).toBe("de");
+  await waitFor(() => expect(document.documentElement.lang).toBe("de"));
   expect(localStorage.getItem("sb-lang")).toBe("de");
 });
 
@@ -63,7 +63,8 @@ test("leaving such a page hands <html lang> back to the app's language and takes
   expect(await screen.findByRole("heading", { level: 1, name: "How PulseBeam stays anonymous" })).toBeTruthy();
   fireEvent.click(screen.getByRole("link", { name: "My teams" }));
   expect(await screen.findByRole("heading", { level: 1, name: "Meine Teams" })).toBeTruthy();
-  expect(document.documentElement.lang).toBe("de");
+  // <html lang> and the links follow in an effect after the page is drawn: wait for them, do not race them
+  await waitFor(() => expect(document.documentElement.lang).toBe("de"));
   expect(hreflang()).toEqual([]);
   expect(document.head.querySelector('link[rel="canonical"]')).toBeNull();
 });
