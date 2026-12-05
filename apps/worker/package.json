@@ -12,7 +12,7 @@
   "dependencies": {
     "@pulsebeam/catalogs": "workspace:*",
     "@pulsebeam/shared": "workspace:*",
-    "hono": "4.13.22"
+    "hono": "4.13.23"
   },
   "devDependencies": {
     "@cloudflare/vitest-pool-workers": "0.23.0",
