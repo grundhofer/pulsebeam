@@ -199,6 +199,20 @@ test("the moderation's „Check starten“ sends the start, and the pulse stays 
   expect(await screen.findByRole("heading", { level: 2, name: "Ziel" })).toBeTruthy();
 });
 
+test("a rejected check start does not auto-navigate when a check starts later", async () => {
+  serve();
+  const socket = await enter(`/t/${TEAM}`, sync("admin", null), true);
+  await screen.findByRole("heading", { level: 1, name: "Team Nord" });
+  fireEvent.click(screen.getByRole("button", { name: "Check starten" }));
+  await waitFor(() => expect(socket.sent.at(-1)?.type).toBe("admin.check.start"));
+  const opId = (socket.sent.at(-1) as { opId?: string }).opId;
+  socket.tell({ type: "reject", opId, code: "ROUND_LIMIT" });
+  expect(await screen.findByRole("alert")).toBeTruthy();
+  socket.tell({ type: "round.started", seq: 4, round: running() });
+  expect(await screen.findByText("Check läuft · Karte 1 von 10")).toBeTruthy();
+  expect(screen.queryByRole("heading", { level: 2, name: "Ziel" })).toBeNull();
+});
+
 test("a check's result names the cards with too few votes and its actions, to be ticked off", async () => {
   serve();
   const over: ClosedRound = {

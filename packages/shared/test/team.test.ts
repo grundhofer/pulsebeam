@@ -171,4 +171,36 @@ describe("a browser's picture of the team", () => {
     expect(applyServerEvent(on, { type: "team.deleted" }).deleted).toBe(true);
     expect(applyServerEvent(on, { type: "ack", opId: op, seq: 3 })).toBe(on);
   });
+
+  it("action.updated keeps the order of existing actions when updated, appends new ones and removes null", () => {
+    const round = "1".repeat(32);
+    const first = { round, card: "purpose", text: "Erste", done: false, createdAt: 1 };
+    const second = { round, card: "pace", text: "Zweite", done: false, createdAt: 2 };
+    const third = { round, card: "quality", text: "Dritte", done: false, createdAt: 3 };
+    const on = applyServerEvent(initialTeamState, { ...sync, actions: [first, second] });
+    const ticked = applyServerEvent(on, {
+      type: "action.updated",
+      seq: 4,
+      round,
+      card: "purpose",
+      action: { ...first, done: true },
+    });
+    expect(ticked.actions).toEqual([{ ...first, done: true }, second]);
+    const added = applyServerEvent(ticked, {
+      type: "action.updated",
+      seq: 5,
+      round,
+      card: "quality",
+      action: third,
+    });
+    expect(added.actions).toEqual([{ ...first, done: true }, second, third]);
+    const removed = applyServerEvent(added, {
+      type: "action.updated",
+      seq: 6,
+      round,
+      card: "pace",
+      action: null,
+    });
+    expect(removed.actions).toEqual([{ ...first, done: true }, third]);
+  });
 });

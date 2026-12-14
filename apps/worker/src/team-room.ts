@@ -742,7 +742,13 @@ export class TeamRoom extends DurableObject<Env> {
     const person = attachment?.person ?? null;
     if (person === null || !this.exists()) return;
     const others = this.persons(closing);
-    if (others.includes(person)) return; // another tab of the same browser is still open, with the vote
+    if (others.includes(person)) {
+      // another tab of the same browser is still open (with the vote), but a closing named tab may change the names
+      if (attachment?.name !== undefined && !this.hasSiblingWithName(person, attachment.name, closing)) {
+        this.broadcast({ type: "room.occupancy", here: countHere(others), names: this.names(closing) }, closing);
+      }
+      return;
+    }
     this.broadcast({ type: "room.occupancy", here: countHere(others), names: this.names(closing) }, closing);
     // the vote of somebody who left goes with them: the count goes down, and they choose again when they come back
     const vote = attachment?.vote;
@@ -1032,6 +1038,15 @@ export class TeamRoom extends DurableObject<Env> {
       byPerson.set(attachment.person, attachment.name);
     }
     return [...byPerson.values()].sort((a, b) => a.localeCompare(b));
+  }
+
+  private hasSiblingWithName(person: string, name: string, except: WebSocket): boolean {
+    for (const ws of this.ctx.getWebSockets()) {
+      if (ws === except) continue;
+      const attachment = readAttachment(ws);
+      if (attachment?.person === person && attachment.name === name) return true;
+    }
+    return false;
   }
 
   private sendSync(ws: WebSocket): void {

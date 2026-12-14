@@ -189,8 +189,15 @@ export function applyServerEvent(state: TeamState, event: ServerEvent): TeamStat
       return { ...state, vote: event.level };
     case "action.updated": {
       if (event.seq !== state.seq + 1) return { ...state, gap: true };
-      const others = state.actions.filter((action) => !(action.round === event.round && action.card === event.card));
-      return { ...state, actions: event.action === null ? others : [...others, event.action], seq: event.seq };
+      const same = (action: Action) => action.round === event.round && action.card === event.card;
+      const updated = event.action;
+      const actions =
+        updated === null
+          ? state.actions.filter((action) => !same(action))
+          : state.actions.some(same)
+            ? state.actions.map((action) => (same(action) ? updated : action))
+            : [...state.actions, updated];
+      return { ...state, actions, seq: event.seq };
     }
     default:
       return state;

@@ -92,6 +92,7 @@ export default function PulseAnswer() {
     setRoundId(round.id);
     setStep(0);
     setValues({});
+    setMissing(false);
     setFailure(null);
     return null;
   }

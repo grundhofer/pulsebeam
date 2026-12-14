@@ -220,6 +220,17 @@ test("no pulse running: the flow says so", async () => {
   expect(await screen.findByRole("heading", { level: 1, name: "Gerade läuft kein Puls." })).toBeTruthy();
 });
 
+test("starting a new pulse while on the answer page clears a previous validation error", async () => {
+  serve();
+  const socket = await enter(`/t/${TEAM}/puls`, sync("member", open));
+  await screen.findByRole("heading", { level: 1, name: "Puls beantworten" });
+  fireEvent.click(screen.getByRole("button", { name: "Weiter: Frage 2" }));
+  expect(await screen.findByText("Wähl eine der drei Stufen.")).toBeTruthy();
+  const nextRound: OpenRound = { ...open, id: "99".repeat(16) };
+  socket.tell(sync("member", nextRound));
+  await waitFor(() => expect(screen.queryByText("Wähl eine der drei Stufen.")).toBeNull());
+});
+
 test("the last pulse in the room: its date, its least agreed card and the way to its result", async () => {
   serve();
   const round = closed(ROUND, [result("pace", 6, 1, 0), result("speak-up", 3, 0, 3)], Date.UTC(2026, 10, 20, 12));

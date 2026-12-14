@@ -50,16 +50,20 @@ export default function Room() {
   const next = cadence === undefined ? null : nextPulse(cadence, now);
   useEffect(() => {
     if (next === null) return;
-    const timer = setTimeout(() => setNow(Date.now()), Math.min(next - Date.now() + 1000, 2 ** 31 - 1));
+    const delay = Math.max(0, next - Date.now() + 1000);
+    const timer = setTimeout(() => setNow(Date.now()), Math.min(delay, 2 ** 31 - 1));
     return () => clearTimeout(timer);
-  }, [next]);
-  // the moderation started a check from here: once it runs, on to it
+  }, [next, now]);
+  // the moderation started a check from here: once it runs, on to it; a rejection cancels the wait
   useEffect(() => {
     if (starting.current && round?.kind === "check") {
       starting.current = false;
       void navigate(`/t/${teamId}/check`);
     }
   }, [round, navigate, teamId]);
+  useEffect(() => {
+    if (live.rejected !== null) starting.current = false;
+  }, [live.rejected]);
   if (team === null) return null;
   const admin = role === "admin";
   const catalogue = CATALOGUES[team.catalogue];

@@ -76,6 +76,23 @@ describe("coming in", () => {
     await watcher.socket.waitFor((event) => event.type === "room.occupancy" && event.here === 1);
   });
 
+  it("updates names when a named tab closes while another unnamed tab of the same browser stays open", async () => {
+    const { teamId } = await createTeam();
+    const watcher = await join(teamId);
+    const sessionKey = generateSessionKey();
+    const named = await join(teamId, { sessionKey, name: "Anna" });
+    await watcher.socket.waitFor(
+      (event) => event.type === "room.occupancy" && event.here === 2 && event.names.includes("Anna"),
+    );
+    const unnamed = await join(teamId, { sessionKey });
+    expect(unnamed.sync.names).toEqual(["Anna"]);
+    named.socket.ws.close();
+    await watcher.socket.waitFor(
+      (event) => event.type === "room.occupancy" && event.here === 2 && event.names.length === 0,
+    );
+    unnamed.socket.ws.close();
+  });
+
   it("is one person per socket", async () => {
     const { teamId } = await createTeam();
     const { socket } = await join(teamId);
