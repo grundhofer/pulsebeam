@@ -1,8 +1,9 @@
 // NewTeam.tsx: „Team anlegen“: make a team and go to its room. Three things are asked: the team's name, the question
 // catalogue (Team-Check unless another is chosen, each with what it is for) and the team's size, with the sentence
-// about small teams under it while the size is below SMALL_TEAM (PLAN.md 3.4). The primary action stays enabled: its
-// press says at the field what is wrong and moves the focus there. While the team is made the action shows its own
-// progress; a failure stands as a sentence right before it and the fields keep their values. Leaving with something
+// about small teams under it while the size is below SMALL_TEAM (PLAN.md 3.4). The primary action stands in the
+// zone, „Abbrechen“ beside it. It stays enabled: without a name it waits and says so, and its press says at the field
+// what is wrong and moves the focus there. While the team is made the action shows its own
+// progress; a failure stands as a sentence at the end of the form and the fields keep their values. Leaving with something
 // typed asks first. After IdeaBeam's pages/NewWall.tsx (docs/HERKUNFT.md). A catalogue's page leads here with
 // `?katalog=devex`: that catalogue is chosen first (stage 5); an unknown value leaves the Team-Check.
 import { useEffect, useRef, useState, type FormEvent } from "react";
@@ -22,6 +23,7 @@ import { useLang } from "../i18n";
 import { createTeam, type Made } from "../lib/api";
 import { clock } from "../lib/format";
 import { checkText, TEAM_NAME_MAX, tidy, type TextFault } from "../lib/input";
+import { ActionZone } from "../sebaro/react/ActionZone";
 import { Dialog } from "../sebaro/react/Dialog";
 import { Field } from "../sebaro/react/Field";
 import { Icon } from "../sebaro/react/Icon";
@@ -116,7 +118,32 @@ export default function NewTeam() {
   const title = t("new.title");
 
   return (
-    <View name="neu" type="form" title={title} back="/">
+    <View
+      name="neu"
+      type="form"
+      title={title}
+      back="/"
+      zone={
+        <ActionZone hint={t("common.toServer")}>
+          <button className="sb-secondary-action" type="button" onClick={() => void navigate("/")}>
+            {t("common.cancel")}
+          </button>
+          <button
+            className="sb-primary-action"
+            type="submit"
+            form="app-form"
+            aria-busy={busy || undefined}
+            data-sb-progress={busy ? "indeterminate" : undefined}
+            data-sb-waiting={dirty ? undefined : ""}
+          >
+            <span className="sb-primary-action__label">
+              {t(!dirty ? "new.nameFirst" : busy ? "new.making" : failure ? "common.retry" : "new.submit")}
+            </span>
+            <i className="sb-primary-action__bar" aria-hidden="true" />
+          </button>
+        </ActionZone>
+      }
+    >
       <div className="sb-container">
         <form className="sb-form-grid" id="app-form" aria-label={title} noValidate onSubmit={(e) => void onSubmit(e)}>
           <div className="sb-form-grid__wide">
@@ -189,34 +216,17 @@ export default function NewTeam() {
               )}
             </Field>
           </div>
-          <div className="sb-form-grid__actions">
-            {/* the reason of a failure: a line of its own in the actions' row, right before them */}
-            <p className="sb-form-grid__message" role="alert">
-              {failure && (
-                <>
-                  <Icon name="error--filled-16" size={16} />
-                  {failure.why === "spent"
-                    ? t("new.spent", { time: clock(lang, failure.resetsAt) })
-                    : t(failure.why === "limited" ? "new.limited" : "new.failed")}
-                </>
-              )}
-            </p>
-            <button className="sb-secondary-action" type="button" onClick={() => void navigate("/")}>
-              {t("common.cancel")}
-            </button>
-            <button
-              className="sb-primary-action"
-              type="submit"
-              aria-busy={busy || undefined}
-              data-sb-progress={busy ? "indeterminate" : undefined}
-            >
-              <span className="sb-primary-action__label">
-                {t(busy ? "new.making" : failure ? "common.retry" : "new.submit")}
-              </span>
-              <i className="sb-primary-action__bar" aria-hidden="true" />
-            </button>
-          </div>
-          <p className="sb-action-hint sb-form-grid__wide">{t("common.toServer")}</p>
+          {/* the reason of a failure, at the end of the form, right before the zone with the action */}
+          <p className="sb-form-grid__message sb-form-grid__wide" role="alert">
+            {failure && (
+              <>
+                <Icon name="error--filled-16" size={16} />
+                {failure.why === "spent"
+                  ? t("new.spent", { time: clock(lang, failure.resetsAt) })
+                  : t(failure.why === "limited" ? "new.limited" : "new.failed")}
+              </>
+            )}
+          </p>
         </form>
       </div>
       <Dialog
@@ -229,7 +239,7 @@ export default function NewTeam() {
         <button className="sb-secondary-action" value="cancel">
           {t("common.cancel")}
         </button>
-        <button className="sb-danger-action sb-danger-action--outlined" value="discard">
+        <button className="sb-danger-action" value="discard">
           {t("common.discard")}
         </button>
       </Dialog>

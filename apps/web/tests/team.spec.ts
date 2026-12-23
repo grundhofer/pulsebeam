@@ -1,7 +1,7 @@
 // The team room of stage 1 in real browsers against the built app and the Worker in workerd (PLAN.md 5, Etappe 1):
 // two browsers in one room, the moderation link against the team's link, and no request to a foreign host.
 import { test, expect, type Page } from "@playwright/test";
-import { enter, makeTeam, stored, storedTokens, TEAM_NAME } from "./app";
+import { enter, know, LONG_NAME, makeTeam, stored, storedTokens, TEAM_NAME } from "./app";
 
 test.use({ reducedMotion: "reduce" });
 
@@ -108,4 +108,32 @@ test("„Link kopieren“ puts the team's link on the clipboard, „Moderationsl
     .poll(() => page.evaluate(() => navigator.clipboard.readText()))
     .toBe(`${origin}/t/${teamId}#admin=${adminToken}`);
   await context.close();
+});
+
+test("a team is taken off the list at once, and „Rückgängig“ brings back its place, its key and its token", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await know(page);
+  await page.goto("/teams");
+  const names = page.locator(".sb-list-row__link");
+  await expect(names).toHaveText([TEAM_NAME, LONG_NAME]);
+  const kept = () =>
+    page.evaluate(() => {
+      const { state } = JSON.parse(localStorage.getItem("pulsebeam-teams") ?? "{}");
+      return { teams: state.teams, adminTokens: state.adminTokens };
+    });
+  const before = await kept();
+  await page.getByRole("button", { name: `Mehr zu „${LONG_NAME}“` }).click();
+  await page.getByRole("menuitem", { name: "Aus der Liste entfernen" }).click();
+  await expect(names).toHaveText([TEAM_NAME]);
+  await expect(
+    page.getByText(`„${LONG_NAME}“ ist aus der Liste entfernt. Dieses Gerät moderiert das Team nicht mehr.`),
+  ).toBeVisible();
+  // the message outlives a change of view
+  await page.getByRole("link", { name: "Einstellungen" }).click();
+  await page.getByRole("button", { name: "Rückgängig" }).click();
+  await page.getByRole("link", { name: "Meine Teams" }).click();
+  await expect(names).toHaveText([TEAM_NAME, LONG_NAME]);
+  expect(await kept()).toEqual(before);
 });

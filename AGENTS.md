@@ -30,7 +30,7 @@ Node 22, pnpm (the version `package.json` names) and Python 3.10 for the kit of 
 ## Layout
 
 ```
-apps/web           the React app: the sebaro starter `webapp-vite` with IdeaBeam's frame; sebaro copy v3.1.3
+apps/web           the React app: the sebaro starter `webapp-vite` with IdeaBeam's frame; sebaro copy v5.0.0
 apps/worker        the Hono Worker and the TeamRoom Durable Object; the wrangler config lives here
 packages/shared    the protocol and the rules both sides share: plain functions, no I/O
 packages/catalogs  the question catalogues (Team-Check, DevEx-Check) as data, German and English

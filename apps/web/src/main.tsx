@@ -29,6 +29,14 @@ const Legal = lazy(() => import("./pages/Legal"));
 const Public = lazy(() => import("./pages/Public"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 
+// The key of a setting that is gone (the tone). A browser that still holds it has it removed once, so the privacy
+// notice, which no longer lists it, stays true.
+try {
+  localStorage.removeItem("sb-tone");
+} catch {
+  // storage unavailable: nothing was stored either
+}
+
 // A new view is one line here and a <View> in src/pages/.
 const views: RouteObject[] = [
   { index: true, element: <StartPage /> },

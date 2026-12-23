@@ -1,7 +1,8 @@
 // Cadence.tsx: „Takt festlegen“ at `/t/<id>/takt`, the moderation's, inside Team.tsx, which has come in (PLAN.md 2.1,
 // „Erinnerung“). Three things are asked: the weekday, every how many weeks, and the time. The time zone is this
 // device's and is named in the help, with the first date the rhythm gives. „Sichern“ sends the rhythm and goes back to
-// the room, which shows it once the team has kept it; „Takt entfernen“ takes it away. The rhythm starts nothing: it
+// the room, which shows it once the team has kept it; „Takt entfernen“ takes it away at once, and the toast's „Rückgängig“ brings
+// it back. The rhythm starts nothing: it
 // is the date in the room and the recurring event of the calendar file. A member gets a sentence and the way back.
 import { useState, type FormEvent } from "react";
 import { useTranslation } from "react-i18next";
@@ -14,6 +15,7 @@ import * as fmt from "../lib/format";
 import { ActionZone } from "../sebaro/react/ActionZone";
 import { Field } from "../sebaro/react/Field";
 import { useTeam } from "../store/team";
+import { useToast } from "../store/toast";
 
 const WEEKDAY = "app-f-weekday";
 const EVERY = "app-f-every";
@@ -84,8 +86,23 @@ export default function Cadence() {
   };
 
   const remove = () => {
+    if (kept === undefined) return;
     useTeam.getState().update({ cadence: null });
     void navigate(back);
+    useToast.getState().show(t("cadence.removed"), () => {
+      const again = () => useTeam.getState().update({ cadence: kept });
+      if (useTeam.getState().teamId === teamId) {
+        again();
+        return;
+      }
+      // the room was left in the meantime: back into it, and once it has let this browser in as its moderation
+      const stop = useTeam.subscribe((now) => {
+        if (now.teamId !== teamId || now.state.role !== "admin") return;
+        stop();
+        again();
+      });
+      void navigate(back);
+    });
   };
 
   return (
@@ -103,7 +120,7 @@ export default function Cadence() {
       }
     >
       <div className="sb-container">
-        <p className="app-measure">{t("cadence.lead")}</p>
+        <p>{t("cadence.lead")}</p>
         <form className="sb-form-grid" id="app-form-cadence" aria-label={title} noValidate onSubmit={onSubmit}>
           <div>
             <Field id={WEEKDAY} label={t("cadence.weekday")}>

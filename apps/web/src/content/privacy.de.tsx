@@ -204,8 +204,9 @@ export function PrivacyDe() {
           ist das der einzige Rückweg in einen Team-Raum.
         </li>
         <li>
-          <code>sb-lang</code>, <code>sb-theme</code>, <code>sb-tone</code>, <code>sb-motion</code>: die Sprache und
-          Ihre Wahl für Hell oder Dunkel, den Farbton und reduzierte Bewegung.
+          <code>sb-lang</code>, <code>sb-theme</code>, <code>sb-motion</code>, <code>sb-light</code>,{" "}
+          <code>sb-left-hand</code>: die Sprache und Ihre Wahl für Hell oder Dunkel, reduzierte Bewegung, Licht und
+          Seite des Hauptknopfs.
         </li>
         <li>
           <code>sb-started</code> (sessionStorage, endet mit dem Tab): dass der Startbildschirm in diesem Tab schon

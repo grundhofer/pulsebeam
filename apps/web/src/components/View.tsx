@@ -1,12 +1,13 @@
 // View.tsx: the frame of every view. A page is, from top to bottom: its head, its content, its action zone, and the
 // footer with „Impressum“ and „Datenschutz“, which is always the last thing on the page and at the bottom of the
 // window when the content is short. The action zone stands right above the footer, never under it; while a long page
-// scrolls it stays at the window's bottom edge (sebaro's bottom block).
+// scrolls it stays at the window's bottom edge (sebaro's bottom block), its action at the end of the content's column,
+// on a phone over the whole width. The zone belongs to the page's main landmark; the light of its action lies on the
+// ground of the whole view, so the footer's height is measured here and moves the light up to the action.
 //
 // Two heads. Every page that is no team room has the site's head (SiteHeader.tsx) and its content in one column of
 // reading width in the middle, like RetroBeam's pages. A team room has a head of its own: the sign and the name as the
-// way to the start, the team's name as the title, „Link kopieren“ and „Mehr“ with „Hell oder Dunkel“, „Farbton“, the
-// language and the moderation's entries. There is no navigation at the edge: the product has two places beside its
+// way to the start, the team's name as the title, „Link kopieren“ and „Mehr“ with „Hell oder Dunkel“, the language and the moderation's entries. There is no navigation at the edge: the product has two places beside its
 // start, and the site's head names them.
 //
 // The frame is IdeaBeam's at 1aa7e4c, there FokusBeam's, built on 2026-11-22 after the owner's word on that product's
@@ -86,15 +87,19 @@ export function View(props: Props) {
 
   // The zone stays at the window's bottom edge while the page scrolls. A field that takes the focus must stop above
   // it: the page's scroll padding is the zone's height, measured, so it holds with a second line and at large text.
+  // What follows the zone, the footer, is measured too: --sb-after-action, the place of the light on the view.
   const hasZone = zone !== undefined && zone !== null && zone !== false;
   useEffect(() => {
     const block = root.current?.querySelector<HTMLElement>(".sb-bottom-block");
-    if (!block) return;
+    const footer = root.current?.querySelector<HTMLElement>(".sb-site-footer");
+    if (!block || !footer) return;
     const page = document.documentElement;
-    const observer = new ResizeObserver(() =>
-      page.style.setProperty("--sb-bottom-block-size", `${block.getBoundingClientRect().height}px`),
-    );
+    const observer = new ResizeObserver(() => {
+      page.style.setProperty("--sb-bottom-block-size", `${block.getBoundingClientRect().height}px`);
+      root.current?.style.setProperty("--sb-after-action", `${footer.getBoundingClientRect().height}px`);
+    });
     observer.observe(block);
+    observer.observe(footer);
     return () => {
       observer.disconnect();
       page.style.removeProperty("--sb-bottom-block-size");
@@ -107,7 +112,9 @@ export function View(props: Props) {
   return (
     <div
       ref={root}
-      className={room ? "sb-view app-page app-page--room" : "sb-view app-page"}
+      // the start's action stands in its text and its page has no zone: no view of sebaro's, whose ground would carry
+      // the action's light at the foot of the page
+      className={wide ? "app-page" : "sb-view sb-view--wide app-page"}
       data-sb-view={name}
       data-sb-view-type={type}
       data-sb-primary-expected={noPrimary ? "0" : undefined}
@@ -141,24 +148,26 @@ export function View(props: Props) {
         aria-labelledby={ownHeading ? undefined : heading}
         tabIndex={-1}
       >
-        {under && (
-          <p className="app-back">
-            <Link to={back}>
-              <Icon name="arrow-left--16" size={16} />
-              {t("common.back")}
-            </Link>
-          </p>
-        )}
-        {!room && !ownHeading && (
-          <h1 className="app-title" id={heading} tabIndex={-1}>
-            {title}
-          </h1>
-        )}
-        <div className="sb-view__content">{children}</div>
-        {zone}
+        <div className="app-column">
+          {under && (
+            <p className="app-back">
+              <Link to={back}>
+                <Icon name="arrow-left--16" size={16} />
+                {t("common.back")}
+              </Link>
+            </p>
+          )}
+          {!room && !ownHeading && (
+            <h1 className="app-title" id={heading} tabIndex={-1}>
+              {title}
+            </h1>
+          )}
+          <div className="sb-view__content">{children}</div>
+        </div>
         <div className="app-toast-place">
           <Toast id="app-toast" message={toast.message} undoWord={t("common.undo")} onHide={toast.hide} />
         </div>
+        {zone}
       </main>
       {/* „Impressum“, „Datenschutz“ and „Barrierefreiheit“ always, then „Anonymität“, how the product stays anonymous,
           at the address of the page's language (stage 5); „GitHub“ with the external-link icon once the

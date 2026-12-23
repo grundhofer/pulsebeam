@@ -1,5 +1,5 @@
 // RoundResult.tsx: a closed round at `/t/<id>/runde/<round>`, inside Team.tsx, which has come in. The cards the least
-// agreed first (PLAN.md 6), each with its spread as a word, its sums as numbers on share rows (grey on a grey track,
+// agreed first (PLAN.md 6), each on its tile with its spread as a word, its sums as numbers on share rows (grey on a grey track,
 // in the fixed order gut, geht so, schlecht: the part „Chart“, built beside the copy, docs/sebaro-luecken.md), and how
 // it moved since the round before that asked it, with its sign. The primary action saves the round as Markdown, to
 // take into the next retro. A round with too few answers says that nothing was kept; an id the team has no closed
@@ -81,12 +81,12 @@ export default function RoundResult() {
       <div className="sb-container">
         <p className="app-result__head">{head}</p>
         <p className="app-muted">{t("pulse.resultNote", { count: round.answers })}</p>
-        <ul className="sb-list app-result">
+        <ul className="app-result">
           {byDisagreement(round.results).map((result) => {
             const change = changeOf(history, round.id, result);
             const text = cardText(team.catalogue, result.card, lang);
             return (
-              <li className="app-result__card" key={result.card}>
+              <li className="sb-card app-result__card" key={result.card}>
                 <h2 className="app-result__title">
                   {text.title}
                   <span className="sb-tag">{t(`pulse.spread.${result.spread}`)}</span>

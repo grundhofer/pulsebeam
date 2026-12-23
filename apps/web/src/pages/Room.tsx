@@ -1,5 +1,5 @@
 // Room.tsx: a team's room at `/t/<id>`, inside Team.tsx, which has come in. It says at its top, large, how things stand
-// (A7 in docs/sebaro-luecken.md): a pulse runs until when and how many have answered; or the last pulse with its least
+// (A7 in docs/sebaro-luecken.md): a pulse runs until when and, on the view's one Spur, how many of the team have answered; or the last pulse with its least
 // agreed card; or that the last one had too few answers and nothing was kept; or „Noch keine Runde“. Under it the
 // team's catalogue and size and how many are here. Then the moderation's part, the rounds that are over, and the
 // cards of the catalogue. Since stage 3 a check can run instead of a pulse: then the state says which card it shows,
@@ -7,18 +7,19 @@
 //
 // The one primary action is the next step of whoever looks: a member answers the running pulse (or changes the
 // answer), the moderation starts one or closes the running one; without a pulse a member hands out the team's link;
-// while a check runs, everybody goes to it. „Check starten“ is the moderation's second start, outlined in an area of
+// while a check runs, everybody goes to it. „Check starten“ is the moderation's second start, a quiet key in an area of
 // its own: the pulse is the rhythm of every sprint, the check the event of a quarter (PLAN.md 1.3). Wherever the link
 // is not the primary action it stays in the room's head.
 //
 // Since stage 4 the room says when the next pulse is due, when the moderation set a rhythm, and has an area for it:
 // the rhythm in a sentence (the next date stands in the state above) and „Kalenderdatei sichern“ for everybody, „Takt festlegen“ or „Takt ändern“ for the
 // moderation. The rounds lead to the history.
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, useNavigate, useParams } from "react-router";
 import { CATALOGUES } from "@pulsebeam/catalogs";
 import { byDisagreement, lastRound, nextPulse, overCount, RETENTION_MS, SMALL_TEAM } from "@pulsebeam/shared";
+import { id as product } from "../../sebaro.product.json";
 import { CopyKey } from "../components/CopyKey";
 import { View } from "../components/View";
 import { useLang } from "../i18n";
@@ -122,7 +123,13 @@ export default function Room() {
       <span className="sb-primary-action__label">{t("check.go")}</span>
     </Link>
   ) : admin && pulse !== null ? (
-    <button className="sb-primary-action" type="button" onClick={() => setAsking("close")}>
+    <button
+      className="sb-primary-action"
+      type="button"
+      // calm while answers are still to come: closing now is possible, not yet the next step
+      data-sb-light={pulse.answers < team.size ? "calm" : undefined}
+      onClick={() => setAsking("close")}
+    >
       <span className="sb-primary-action__label">{t("pulse.close")}</span>
     </button>
   ) : admin ? (
@@ -166,11 +173,27 @@ export default function Room() {
         {check !== null && <p className="app-state__note">{t("check.runningNote")}</p>}
         {pulse !== null && (
           <>
-            {/* how many, never who: the count changes as people answer */}
-            <p className="app-state__note" role="status">
-              {t("pulse.answered", { count: pulse.answers, size: team.size })}
-            </p>
-            {overCount(pulse.answers, team.size) && <p className="app-state__note">{t("pulse.overCount")}</p>}
+            {/* how many, never who: the count changes as people answer. The team's size is the fixed whole of the Spur;
+                with more answers than people there is no such share, and the words alone say it */}
+            {overCount(pulse.answers, team.size) ? (
+              <>
+                <p className="app-state__note" role="status">
+                  {t("pulse.answered", { count: pulse.answers, size: team.size })}
+                </p>
+                <p className="app-state__note">{t("pulse.overCount")}</p>
+              </>
+            ) : (
+              <div
+                className="sb-spur"
+                data-sb-product={product}
+                role="status"
+                style={{ "--sb-value": pulse.answers / team.size } as CSSProperties}
+              >
+                <p className="sb-spur__value">{t("pulse.count", { count: pulse.answers, size: team.size })}</p>{" "}
+                <div className="sb-spur__line" aria-hidden="true" />
+                <p className="sb-spur__words">{t("pulse.countWords", { count: pulse.answers })}</p>
+              </div>
+            )}
             <p className="app-state__note">
               {t(admin ? "pulse.adminRunning" : mine ? "pulse.youAnswered" : "pulse.notYet")}
             </p>
@@ -216,99 +239,101 @@ export default function Room() {
       )}
 
       {admin && (
-        <section className="app-moderation" aria-labelledby="app-h-moderation">
+        <section className="sb-container" aria-labelledby="app-h-moderation">
           <h2 className="sb-list-header" id="app-h-moderation">
             {t("team.moderation")}
           </h2>
-          <p>{t("team.moderationText", { date: deleteDate })}</p>
-          {/* the moderation answers too: the room's primary action is its „Jetzt schließen“, so answering is a text
-              action here (one outlined action per area) */}
-          {pulse !== null && (
-            <p>
-              <Link className="sb-text-action" to={answerTo}>
-                {t(mine ? "pulse.changeSelf" : "pulse.answerSelf")}
-              </Link>
-            </p>
-          )}
-          <div className="app-moderation__actions">
-            <button className="sb-secondary-action" type="button" onClick={keep}>
-              {t("team.keep")}
-            </button>
-            <button
-              className="sb-danger-action sb-danger-action--outlined"
-              type="button"
-              onClick={() => setAsking("delete")}
-            >
-              {t("team.delete")}
-            </button>
+          <div className="sb-card">
+            <p>{t("team.moderationText", { date: deleteDate })}</p>
+            {/* the moderation answers too: the room's primary action is its „Jetzt schließen“, so answering is a text
+              action here (one quiet key per area) */}
+            {pulse !== null && (
+              <p>
+                <Link className="sb-text-action" to={answerTo}>
+                  {t(mine ? "pulse.changeSelf" : "pulse.answerSelf")}
+                </Link>
+              </p>
+            )}
+            <div className="sb-card__actions">
+              <button className="sb-secondary-action" type="button" onClick={keep}>
+                {t("team.keep")}
+              </button>
+              <button className="sb-danger-action" type="button" onClick={() => setAsking("delete")}>
+                {t("team.delete")}
+              </button>
+            </div>
           </div>
         </section>
       )}
 
       {admin && check === null && (
-        <section className="app-moderation" aria-labelledby="app-h-check">
+        <section className="sb-container" aria-labelledby="app-h-check">
           <h2 className="sb-list-header" id="app-h-check">
             {t("check.startTitle")}
           </h2>
-          <p>{t("check.startText", { count: catalogue.cards.length })}</p>
-          {pulse !== null ? (
-            <p className="app-muted">{t("check.startBlocked")}</p>
-          ) : (
-            <div className="app-moderation__actions">
-              <button
-                className="sb-secondary-action"
-                type="button"
-                onClick={() => {
-                  starting.current = true;
-                  useTeam.getState().startCheck();
-                }}
-              >
-                {t("check.start")}
-              </button>
-            </div>
-          )}
+          <div className="sb-card">
+            <p>{t("check.startText", { count: catalogue.cards.length })}</p>
+            {pulse !== null ? (
+              <p className="app-muted">{t("check.startBlocked")}</p>
+            ) : (
+              <div className="sb-card__actions">
+                <button
+                  className="sb-secondary-action"
+                  type="button"
+                  onClick={() => {
+                    starting.current = true;
+                    useTeam.getState().startCheck();
+                  }}
+                >
+                  {t("check.start")}
+                </button>
+              </div>
+            )}
+          </div>
         </section>
       )}
 
       {(cadence !== undefined || admin) && (
-        <section className="app-area" aria-labelledby="app-h-cadence">
+        <section className="sb-container" aria-labelledby="app-h-cadence">
           <h2 className="sb-list-header" id="app-h-cadence">
             {t("cadence.section")}
           </h2>
-          {cadence !== undefined ? (
-            <>
-              <p>
-                {rhythmText(t, lang, cadence)}
-                {cadence.zone !== deviceZone() && ` (${t("cadence.zone", { zone: cadence.zone })})`}
-              </p>
-              <p className="app-muted">{t("cadence.calendarHelp")}</p>
-              {admin && (
+          <div className="sb-card">
+            {cadence !== undefined ? (
+              <>
                 <p>
-                  <Link className="sb-text-action" to={`/t/${teamId}/takt`}>
-                    {t("cadence.change")}
-                  </Link>
+                  {rhythmText(t, lang, cadence)}
+                  {cadence.zone !== deviceZone() && ` (${t("cadence.zone", { zone: cadence.zone })})`}
                 </p>
-              )}
-              <div className="app-moderation__actions">
-                <button
-                  className="sb-secondary-action"
-                  type="button"
-                  onClick={() => saveCalendar(t, { id: team.id, name: team.name, cadence })}
-                >
-                  {t("cadence.calendar")}
-                </button>
-              </div>
-            </>
-          ) : (
-            <>
-              <p>{t("cadence.noneAdmin")}</p>
-              <div className="app-moderation__actions">
-                <Link className="sb-secondary-action" to={`/t/${teamId}/takt`}>
-                  {t("cadence.set")}
-                </Link>
-              </div>
-            </>
-          )}
+                <p className="app-muted">{t("cadence.calendarHelp")}</p>
+                {admin && (
+                  <p>
+                    <Link className="sb-text-action" to={`/t/${teamId}/takt`}>
+                      {t("cadence.change")}
+                    </Link>
+                  </p>
+                )}
+                <div className="sb-card__actions">
+                  <button
+                    className="sb-secondary-action"
+                    type="button"
+                    onClick={() => saveCalendar(t, { id: team.id, name: team.name, cadence })}
+                  >
+                    {t("cadence.calendar")}
+                  </button>
+                </div>
+              </>
+            ) : (
+              <>
+                <p>{t("cadence.noneAdmin")}</p>
+                <div className="sb-card__actions">
+                  <Link className="sb-secondary-action" to={`/t/${teamId}/takt`}>
+                    {t("cadence.set")}
+                  </Link>
+                </div>
+              </>
+            )}
+          </div>
         </section>
       )}
 
@@ -317,7 +342,7 @@ export default function Room() {
           <h2 className="sb-list-header" id="app-h-actions">
             {t("check.actions")}
           </h2>
-          <p className="app-muted">{t("check.actionsLead")}</p>
+          <p className="app-lead">{t("check.actionsLead")}</p>
           <ul className="sb-list">
             {[...actions].reverse().map((action) => {
               const from = history.find((over) => over.id === action.round);
@@ -350,25 +375,34 @@ export default function Room() {
       )}
 
       {history.length > 0 && (
-        <section className="sb-container app-rounds" aria-labelledby="app-h-rounds">
+        <section className="sb-container" aria-labelledby="app-h-rounds">
           <h2 className="sb-list-header" id="app-h-rounds">
             {t("pulse.rounds")}
           </h2>
-          <p>
-            <Link className="sb-text-action" to={`/t/${teamId}/verlauf`}>
-              {t("history.open")}
-            </Link>
-          </p>
           <ul className="sb-list">
+            <li className="sb-list-row">
+              <div className="sb-list-row__main">
+                <p className="sb-list-row__title">
+                  <Link className="sb-list-row__link" to={`/t/${teamId}/verlauf`}>
+                    {t("history.open")}
+                  </Link>
+                </p>
+              </div>
+              <span className="sb-list-row__trail">
+                <Icon name="chevron-right" />
+              </span>
+            </li>
             {[...history].reverse().map((over) => (
               <li className="sb-list-row" key={over.id}>
                 <div className="sb-list-row__main">
                   {over.state === "closed" ? (
-                    <Link className="sb-list-row__title" to={`/t/${teamId}/runde/${over.id}`}>
-                      {t(over.kind === "check" ? "check.roundRow" : "pulse.roundRow", {
-                        date: fmt.day(lang, over.closedAt),
-                      })}
-                    </Link>
+                    <p className="sb-list-row__title">
+                      <Link className="sb-list-row__link" to={`/t/${teamId}/runde/${over.id}`}>
+                        {t(over.kind === "check" ? "check.roundRow" : "pulse.roundRow", {
+                          date: fmt.day(lang, over.closedAt),
+                        })}
+                      </Link>
+                    </p>
                   ) : (
                     <p className="sb-list-row__title">
                       {t(over.kind === "check" ? "check.roundRow" : "pulse.roundRow", {
@@ -382,6 +416,11 @@ export default function Room() {
                       : t("pulse.roundDiscarded")}
                   </p>
                 </div>
+                {over.state === "closed" && (
+                  <span className="sb-list-row__trail">
+                    <Icon name="chevron-right" />
+                  </span>
+                )}
               </li>
             ))}
           </ul>
@@ -392,7 +431,7 @@ export default function Room() {
         <h2 className="sb-list-header" id="app-h-cards">
           {t("team.cardsTitle", { catalogue: catalogue.name[lang] })}
         </h2>
-        <p className="app-muted">{t("team.cardsLead")}</p>
+        <p className="app-lead">{t("team.cardsLead")}</p>
         <ul className="sb-list">
           {catalogue.cards.map((card) => {
             const text = card.text[lang];
@@ -429,7 +468,7 @@ export default function Room() {
         <button className="sb-secondary-action" value="cancel" data-sb-dialog-cancel>
           {t("common.cancel")}
         </button>
-        <button className="sb-danger-action sb-danger-action--outlined" value="confirm">
+        <button className="sb-danger-action" value="confirm">
           {t("team.deleteConfirm")}
         </button>
       </Dialog>

@@ -25,3 +25,18 @@ test("„Lizenzen“ lists what the dependencies and the copy bring, each with i
   expect(rows).toContainEqual(expect.stringMatching(/^react\d+\.\d+\.\d+ · MIT$/));
   expect(rows).toContain("sebaro Sans, sebaro MonoOFL-1.1");
 });
+
+test("„Licht am Hauptknopf“ and „Hauptknopf links“ apply at once and are stored as theme-init.js reads them", async () => {
+  renderApp("/einstellungen");
+  const root = document.documentElement;
+  const light = await screen.findByRole("switch", { name: "Licht am Hauptknopf" });
+  fireEvent.click(light);
+  expect([root.dataset.sbLight, localStorage.getItem("sb-light")]).toEqual(["off", "off"]);
+  fireEvent.click(light);
+  expect([root.dataset.sbLight, localStorage.getItem("sb-light")]).toEqual([undefined, null]);
+  const hand = screen.getByRole("switch", { name: "Hauptknopf links" });
+  fireEvent.click(hand);
+  expect([root.dataset.sbHand, localStorage.getItem("sb-left-hand")]).toEqual(["left", "true"]);
+  fireEvent.click(hand);
+  expect([root.dataset.sbHand, localStorage.getItem("sb-left-hand")]).toEqual([undefined, null]);
+});

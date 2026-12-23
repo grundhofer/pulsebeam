@@ -51,6 +51,28 @@ test("a team that is gone is dropped, with its token", () => {
   expect(useTeams.getState().adminTokens).toEqual({ [B]: TOKEN });
 });
 
+test("a team taken off the list comes back whole: at its place, with its session key and its token", () => {
+  const { remember, keepToken, forget, restore } = useTeams.getState();
+  for (const [id, name] of [
+    [A, "Erstes"],
+    [B, "Zweites"],
+    ["f".repeat(64), "Drittes"],
+  ] as const)
+    remember({ id, name });
+  keepToken(B, TOKEN);
+  const before = useTeams.getState();
+  const forgotten = forget(B);
+  expect(useTeams.getState().teams.map((team) => team.name)).toEqual(["Drittes", "Erstes"]);
+  if (forgotten === null) throw new Error("nothing was forgotten");
+  restore(forgotten);
+  expect(useTeams.getState().teams).toEqual(before.teams);
+  expect(useTeams.getState().adminTokens).toEqual({ [B]: TOKEN });
+  // twice changes nothing
+  restore(forgotten);
+  expect(useTeams.getState().teams).toEqual(before.teams);
+  expect(forget("0".repeat(64))).toBeNull();
+});
+
 test("the teams and the tokens are stored under one key of the product, with a version", () => {
   useTeams.getState().remember({ id: A, name: "Erstes" });
   useTeams.getState().keepToken(A, TOKEN);

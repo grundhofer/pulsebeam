@@ -19,6 +19,9 @@ export type KnownTeam = {
   visited: string;
 };
 
+/** What a forgotten team was here: enough to bring all of it back. */
+export type ForgottenTeam = { team: KnownTeam; at: number; adminToken?: string };
+
 type Teams = {
   /** the teams, the one visited last first */
   teams: KnownTeam[];
@@ -31,8 +34,11 @@ type Teams = {
   /** Keeps a team's admin token. One that is already held is never replaced: nothing changes a team's token, so a
    *  different one can only be wrong, and anybody who knows the team's address can write such a link. */
   keepToken(id: string, adminToken: string): void;
-  /** Drops a team that is gone, and its token. */
-  forget(id: string): void;
+  /** Drops a team that is gone or taken off the list, and its token. Returns what it was, for „Rückgängig“. */
+  forget(id: string): ForgottenTeam | null;
+  /** Brings a forgotten team back: at its place, with its session key and its token. A team that came back by itself
+   *  in the meantime keeps what it has. */
+  restore(forgotten: ForgottenTeam): void;
   /** the pulses this browser has answered, by round id: that it did, never what (PLAN.md 3.4). The room then offers
    *  „Antwort ändern“ instead of „Puls beantworten“ */
   answered: string[];
@@ -68,8 +74,18 @@ export const useTeams = create<Teams>()(
       },
       forget(id) {
         const adminTokens = { ...get().adminTokens };
+        const adminToken = adminTokens[id];
         delete adminTokens[id];
-        set({ teams: get().teams.filter((team) => team.id !== id), adminTokens });
+        const at = get().teams.findIndex((team) => team.id === id);
+        const team = get().teams[at];
+        set({ teams: get().teams.filter((other) => other.id !== id), adminTokens });
+        return team === undefined ? null : { team, at, ...(adminToken === undefined ? {} : { adminToken }) };
+      },
+      restore({ team, at, adminToken }) {
+        const teams = [...get().teams];
+        if (!teams.some((other) => other.id === team.id)) teams.splice(at, 0, team);
+        set({ teams });
+        if (adminToken !== undefined) get().keepToken(team.id, adminToken);
       },
       markAnswered(roundId) {
         if (get().answered.includes(roundId)) return;

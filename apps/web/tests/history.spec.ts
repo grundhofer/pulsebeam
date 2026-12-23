@@ -122,5 +122,8 @@ test("the moderation sets the rhythm, a member sees it at once, and the calendar
   await page.getByRole("button", { name: "Takt entfernen" }).click();
   await expect(page.getByRole("link", { name: "Takt festlegen" })).toBeVisible();
   await expect(memberPage.getByRole("heading", { level: 2, name: "Takt" })).toHaveCount(0);
+  // „Rückgängig“ brings it back, for everybody
+  await page.getByRole("button", { name: "Rückgängig" }).click();
+  await expect(area(memberPage)).toContainText("Jede Woche am Montag um 10:00");
   await other.close();
 });

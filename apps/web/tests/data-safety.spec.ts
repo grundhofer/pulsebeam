@@ -65,7 +65,7 @@ test("the language keeps what was typed", async ({ page }) => {
   await page.keyboard.press("Enter");
   await expect(heading(page)).toHaveText("Create team");
   await expect(page.locator("#app-f-name")).toHaveValue(TEAM_NAME);
-  await page.locator("#app-form").getByRole("button", { name: "Cancel" }).click();
+  await page.locator(".sb-bottom-block").getByRole("button", { name: "Cancel" }).click();
   await expect(unsaved(page).locator("h2")).toHaveText("Discard the details?");
 });
 

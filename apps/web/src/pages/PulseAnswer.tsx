@@ -1,10 +1,10 @@
 // PulseAnswer.tsx: „Puls beantworten“ at `/t/<id>/puls`, inside Team.tsx, which has come in. A flow, one card per
-// step: the steps above, „Frage 2 von 5“, the card's title and its two poles, and the three steps of the scale as a
-// group of radio buttons, each with its sign and its word (never colour alone). „Weiter: Frage 3“ goes on, the last
-// step sends. The answer goes to the Worker as a request of its own (lib/api.ts), with this browser's session key:
+// step: the steps above with „Frage 2 von 5“ (Steps of the copy), then on one tile the card's title and its two poles, and the three steps of the scale as a
+// group of radio buttons, each with its sign and its word (never colour alone). Without a step
+// the primary action waits and says so; then „Weiter: Frage 3“ goes on, the last step sends. The answer goes to the Worker as a request of its own (lib/api.ts), with this browser's session key:
 // the team stores only a hash of it with the round, and the browser notes that it answered, not what (store/teams.ts).
 // After it: thanks, and when the result comes. No pulse running: says so and leads back to the room.
-import { useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, useParams } from "react-router";
 import { levelSchema, type PulseValues } from "@pulsebeam/shared";
@@ -16,11 +16,12 @@ import * as fmt from "../lib/format";
 import { LEVEL_ICON } from "../lib/levels";
 import { ActionZone } from "../sebaro/react/ActionZone";
 import { Icon } from "../sebaro/react/Icon";
+import { Steps } from "../sebaro/react/Steps";
 import { useTeam } from "../store/team";
 import { useTeams } from "../store/teams";
 
-/** With more steps than this, the steps above show numbers instead of words (the part „Steps“). */
-const WORDS_UP_TO = 4;
+/** How long the light of a success stands, in ms (sebaro's --sb-x-sebaro-light-done-dwell). */
+const DONE_LIGHT = 1200;
 
 export default function PulseAnswer() {
   const { t } = useTranslation();
@@ -35,6 +36,13 @@ export default function PulseAnswer() {
   const [busy, setBusy] = useState(false);
   const [failure, setFailure] = useState<Exclude<Answered, { ok: true }> | null>(null);
   const [done, setDone] = useState<{ deadline: number } | null>(null);
+  // the answer has just arrived: for a moment the light behind the main action is at its strongest
+  const [justDone, setJustDone] = useState(false);
+  useEffect(() => {
+    if (!justDone) return;
+    const timer = window.setTimeout(() => setJustDone(false), DONE_LIGHT);
+    return () => window.clearTimeout(timer);
+  }, [justDone]);
   const group = useRef<HTMLFieldSetElement>(null);
   // a check is no pulse: there is nothing to answer here
   const round = live.state.round?.kind === "pulse" ? live.state.round : null;
@@ -51,7 +59,7 @@ export default function PulseAnswer() {
         title={t("pulse.thanksTitle")}
         zone={
           <ActionZone>
-            <Link className="sb-primary-action" to={back}>
+            <Link className="sb-primary-action" to={back} data-sb-light={justDone ? "done" : "calm"}>
               <span className="sb-primary-action__label">{t("pulse.backToTeam")}</span>
             </Link>
           </ActionZone>
@@ -134,10 +142,18 @@ export default function PulseAnswer() {
     }
     useTeams.getState().markAnswered(round.id);
     setDone({ deadline: round.deadline });
+    setJustDone(true);
   };
 
   const title = t("pulse.flowTitle");
-  const primaryLabel = busy ? t("pulse.sending") : lastStep ? t("pulse.submit") : t("pulse.next", { n: step + 2 });
+  const primaryLabel =
+    chosen === undefined
+      ? t("pulse.chooseFirst")
+      : busy
+        ? t("pulse.sending")
+        : lastStep
+          ? t("pulse.submit")
+          : t("pulse.next", { n: step + 2 });
 
   return (
     <View
@@ -153,6 +169,7 @@ export default function PulseAnswer() {
             form="app-form-pulse"
             aria-busy={busy || undefined}
             data-sb-progress={busy ? "indeterminate" : undefined}
+            data-sb-waiting={chosen === undefined ? "" : undefined}
           >
             <span className="sb-primary-action__label">{primaryLabel}</span>
             <i className="sb-primary-action__bar" aria-hidden="true" />
@@ -161,22 +178,15 @@ export default function PulseAnswer() {
       }
     >
       <div className="sb-container app-flow">
-        <ol className="sb-progress__steps" aria-label={t("pulse.step", { n: step + 1, count })}>
-          {round.cards.map((each, index) => (
-            <li
-              key={each}
-              className="sb-progress__step"
-              data-sb-state={index < step ? "done" : undefined}
-              aria-current={index === step ? "step" : undefined}
-            >
-              <span className="sb-progress__word">
-                {count <= WORDS_UP_TO ? cardText(team.catalogue, each, lang).title : fmt.num(lang, index + 1)}
-              </span>
-            </li>
-          ))}
-        </ol>
-        <p className="app-flow__head">{t("pulse.step", { n: step + 1, count })}</p>
-        <form id="app-form-pulse" noValidate aria-label={title} onSubmit={(e) => void onSubmit(e)}>
+        {/* a pulse may ask one card alone: one step is no way to show */}
+        {count > 1 && (
+          <Steps
+            words={round.cards.map((each) => cardText(team.catalogue, each, lang).title)}
+            current={step}
+            stepOf={t("pulse.step", { n: step + 1, count })}
+          />
+        )}
+        <form className="sb-card" id="app-form-pulse" noValidate aria-label={title} onSubmit={(e) => void onSubmit(e)}>
           <h2 className="app-flow__title">{text.title}</h2>
           <dl className="app-poles">
             <div>
@@ -223,7 +233,7 @@ export default function PulseAnswer() {
           </p>
           {step > 0 && (
             <button
-              className="sb-text-action"
+              className="sb-text-action app-flow__back"
               type="button"
               onClick={() => {
                 setStep(step - 1);

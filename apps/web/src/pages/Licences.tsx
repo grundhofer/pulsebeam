@@ -10,24 +10,22 @@ export default function Licences() {
     <View name="lizenzen" type="about" title={t("licences.title")} back="/einstellungen" noPrimary>
       <div className="sb-container">
         <p>{t("licences.text")}</p>
-      </div>
-      <ul className="sb-list">
-        {licences.map(({ name, version, licence }) => (
-          <li key={name} className="sb-list-row">
-            <div className="sb-list-row__main">
-              <p className="sb-list-row__title" translate="no">
-                {name}
-              </p>
-              <p className="sb-list-row__meta">
-                {version && <span className="sb-mono">{version}</span>}
-                {version && " · "}
-                {licence}
-              </p>
-            </div>
-          </li>
-        ))}
-      </ul>
-      <div className="sb-container">
+        <ul className="sb-list">
+          {licences.map(({ name, version, licence }) => (
+            <li key={name} className="sb-list-row">
+              <div className="sb-list-row__main">
+                <p className="sb-list-row__title" translate="no">
+                  {name}
+                </p>
+                <p className="sb-list-row__meta">
+                  {version && <span className="sb-mono">{version}</span>}
+                  {version && " · "}
+                  {licence}
+                </p>
+              </div>
+            </li>
+          ))}
+        </ul>
         <p>
           <a href="/licences.txt">{t("licences.texts")}</a>
         </p>
