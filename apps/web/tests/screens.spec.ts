@@ -175,7 +175,8 @@ const screens: Screen[] = [
     name: "teams-entfernen",
     path: "/teams",
     heading: "Meine Teams",
-    overlay: "app-dlg-team",
+    // taken off at once: the toast with „Rückgängig“ over the shorter list
+    overlay: "app-toast",
     prepare: used(press(`Mehr zu „${LONG_NAME}“`), item("Aus der Liste entfernen")),
   },
   { name: "neu", path: "/neu", heading: "Team anlegen", view: view("neu"), overlay: null },
@@ -187,7 +188,7 @@ const screens: Screen[] = [
     overlay: null,
     prepare: then(
       (page) => page.getByLabel("Teamgröße").fill("3"),
-      press("Team anlegen"),
+      pressPrimary,
       (page) => expect(page.locator("#app-f-name-error")).toBeVisible(),
     ),
   },

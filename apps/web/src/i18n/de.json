@@ -30,11 +30,6 @@
     "systemIsOn": "Hell oder Dunkel folgt dem System.",
     "lightIsOn": "Hell ist an.",
     "darkIsOn": "Dunkel ist an.",
-    "tone": "Farbton",
-    "cool": "Kühl",
-    "warm": "Warm",
-    "coolIsOn": "Farbton Kühl ist an.",
-    "warmIsOn": "Farbton Warm ist an.",
     "language": "Sprache"
   },
   "commands": {
@@ -42,7 +37,6 @@
     "search": "Befehl oder Einstellung suchen",
     "places": "Orte",
     "look": "Darstellung",
-    "warm": "Farbton Warm",
     "move": "wechseln",
     "run": "ausführen",
     "close": "schließen",
@@ -181,14 +175,13 @@
     "visitedAdmin": "Zuletzt am {{date}} · du moderierst",
     "more": "Mehr zu „{{name}}“",
     "remove": "Aus der Liste entfernen",
-    "removeTitle": "Team aus der Liste entfernen?",
-    "removeText": "„{{name}}“ verschwindet aus der Liste dieses Geräts. Das Team selbst bleibt, wie es ist.",
-    "removeTextAdmin": "„{{name}}“ verschwindet aus der Liste dieses Geräts. Das Team selbst bleibt, wie es ist, aber dieses Gerät moderiert es danach nicht mehr.",
-    "removeConfirm": "Entfernen"
+    "removed": "„{{name}}“ ist aus der Liste entfernt.",
+    "removedAdmin": "„{{name}}“ ist aus der Liste entfernt. Dieses Gerät moderiert das Team nicht mehr."
   },
   "new": {
     "title": "Team anlegen",
     "submit": "Team anlegen",
+    "nameFirst": "Erst Namen eingeben",
     "name": "Name des Teams",
     "nameHelp": "Etwa „Team Nord“. Alle mit dem Link sehen ihn.",
     "catalogue": "Fragenkatalog",
@@ -261,6 +254,9 @@
   },
   "pulse": {
     "running": "Puls läuft bis {{when}}",
+    "count": "{{count}} von {{size}}",
+    "countWords_one": "hat geantwortet",
+    "countWords_other": "haben geantwortet",
     "answered_one": "1 von {{size}} hat geantwortet",
     "answered_other": "{{count}} von {{size}} haben geantwortet",
     "overCount": "Mehr Antworten als Personen im Team: Vielleicht hat jemand doppelt geantwortet, oder die Teamgröße stimmt nicht mehr.",
@@ -313,6 +309,7 @@
     "previous": "Zurück",
     "submit": "Absenden",
     "sending": "Wird gesendet …",
+    "chooseFirst": "Erst eine Stufe wählen",
     "choose": "Wähl eine der drei Stufen.",
     "question": "Wie steht es um „{{card}}“?",
     "anonymous": "Anonym: Deine Antwort hängt an keinem Namen, und Ergebnisse gibt es erst ab drei Antworten.",
@@ -492,6 +489,7 @@
     "set": "Takt festlegen",
     "change": "Takt ändern",
     "weekday": "Wochentag",
+    "removed": "Der Takt ist entfernt.",
     "every": "Wie oft",
     "everyOption_one": "Jede Woche",
     "everyOption_other": "Alle {{count}} Wochen",

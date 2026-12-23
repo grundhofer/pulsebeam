@@ -66,8 +66,6 @@ test("only sebaro's classes (that exist in the copy) and the app's own app-* cla
     .filter((f) => /\.(css|js|svg)$/.test(f))
     .map((f) => readFileSync(new URL(f, root), "utf8"))
     .join("\n");
-  // a class the copy's markup of a part writes although no rule of the stylesheet styles it
-  const HOOKS = ["sb-danger-action--outlined"];
   const bad = new Set<string>();
   // a team's room, as its moderation, is a view too; and with it the start and „Meine Teams“ are not empty
   const { teamId, adminToken } = await makeTeam(page);
@@ -79,7 +77,7 @@ test("only sebaro's classes (that exist in the copy) and the app's own app-* cla
       ...new Set([...document.querySelectorAll("[class]")].flatMap((e) => [...e.classList])),
     ]);
     for (const c of classes) {
-      if (c.startsWith("app-") || HOOKS.includes(c)) continue;
+      if (c.startsWith("app-")) continue;
       if (!c.startsWith("sb-") || !new RegExp(`${c}(?![\\w-])`).test(known)) bad.add(`${as} ${c}`);
     }
   };

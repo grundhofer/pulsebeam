@@ -8,41 +8,72 @@
 @import "./sebaro/icons/sprite.css";
 @import "./sebaro/css/sebaro.css";
 
-/* A page: head, content, action zone, footer, in this order and one under the other. It is at least as tall as the
-   window (no sebaro token: the height of the window itself), so the footer stands at the bottom when the content is
-   short; and no wider than sebaro's container, in the middle of a window that is wider */
+/* A page: head, content, action zone, footer, in this order and one under the other, over the whole width of the window,
+   so the ground carries the light of the main action without an edge. It is at least as tall as the window
+   (no sebaro token: the height of the window itself), so the footer stands at the bottom when the content is short. Head and
+   footer are no wider than sebaro's container, in the middle of a window that is wider */
 .app-page {
+  display: flex;
+  flex-direction: column;
   min-block-size: 100dvh;
+  /* the page's gutter, as sebaro's site header, container and footer take it: wider from 1024 px. A room's head
+     stands in the same line */
+  --app-gutter: var(--sb-spacing-gutter);
+}
+.app-page > :is(.sb-site-header, .app-room-head, .sb-site-footer) {
+  inline-size: 100%;
   max-inline-size: var(--sb-size-container-max);
   margin-inline: auto;
-  /* the page's gutter, as sebaro's site header, container and footer take it: wider from 1024 px. A room's own
-     parts (its head, its state, its content, its action zone) stand in the same line */
-  --app-gutter: var(--sb-spacing-gutter);
 }
 @media (min-width: 64rem) {
   .app-page {
     --app-gutter: var(--sb-spacing-gutter-wide);
   }
 }
-/* two actions in a zone: on a phone they share the zone's width, the primary one taking what is left; in the zone's
-   wide form they stand at its end, as the one action does. Both are as high as the zone's action */
-.app-zone-actions {
+/* the action zone stands in the content's column: its action at the column's end, not at the window's */
+.app-page .sb-primary-action-bar {
+  box-sizing: border-box;
+  inline-size: 100%;
+  max-inline-size: var(--sb-size-measure-prose);
+  margin-inline: auto;
+  padding-inline: var(--sb-spacing-gutter);
+}
+/* the light stands behind that action (no sebaro token: 640 px is the width from which sebaro.css puts the action at
+   the bar's end, 100 px half of its least width there) */
+@media (min-width: 40rem) {
+  .app-page.sb-view--wide {
+    --sb-light-x: calc(50% + min(50%, var(--sb-size-measure-prose) / 2) - var(--sb-spacing-gutter) - 100px);
+  }
+}
+/* a second key beside the primary action: on a phone they share the bar, the primary one taking what is left; in the
+   bar's wide form both stand at its end */
+.sb-primary-action-bar:has(> .sb-secondary-action) {
   display: flex;
   flex-wrap: wrap;
   gap: var(--sb-space-2);
-  min-inline-size: 0;
+}
+.sb-primary-action-bar > .sb-secondary-action {
+  flex: none;
   margin-inline-start: auto;
 }
-.app-zone-actions > .sb-secondary-action {
-  flex: 0 1 auto;
-  min-block-size: var(--sb-size-control-lg);
-}
-.app-zone-actions > .sb-primary-action {
+.app-page .sb-primary-action-bar > .sb-secondary-action + .sb-primary-action {
   flex: 1 1 0;
+  inline-size: auto;
+  margin-inline-start: var(--sb-space-0);
 }
-/* the content and its action zone take the room between head and footer. A page keeps one column of reading width
-   in the middle, as RetroBeam's pages do; its action zone follows its content directly */
+@media (min-width: 40rem) {
+  .app-page .sb-primary-action-bar > .sb-secondary-action + .sb-primary-action {
+    flex: none;
+  }
+}
+/* the content and its action zone take the room between head and footer. A page keeps one column of reading width in
+   the middle, as RetroBeam's pages do; the zone's ground spans the window, its bar the column */
 .app-main {
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+}
+.app-column {
   display: flex;
   flex: 1 0 auto;
   flex-direction: column;
@@ -50,18 +81,10 @@
   inline-size: 100%;
   max-inline-size: var(--sb-size-measure-prose);
   margin-inline: auto;
-  padding-block-end: var(--sb-space-8);
 }
-.app-main > .sb-view__content {
-  flex: 0 0 auto;
-}
-/* the start uses the page's whole width */
-.app-main--wide {
-  max-inline-size: none;
-  padding-block-end: var(--sb-space-0);
-}
-.app-main--wide > .sb-view__content {
-  flex: 1 0 auto;
+/* the start uses the page's whole width, up to sebaro's container */
+.app-main--wide > .app-column {
+  max-inline-size: var(--sb-size-container-max);
 }
 /* in a page's one column the gutter is the phone's at every width: the column is narrow already. The sections of
    the start keep sebaro's page gutter, which grows from 1024 px, as the site's head and the footer do */
@@ -88,12 +111,10 @@
   align-items: center;
   gap: var(--sb-space-1);
 }
-/* the room's head: the sign and the name, the team's name, the link to copy and „Mehr“; the ink line under it as
-   under the site's head. The lockup's own margin (a website header's) would push the title to the far end */
+/* the room's head: the sign and the name, the team's name, the link to copy and „Mehr“. The lockup's own margin (a website header's) would push the title to the far end */
 .app-room-head {
   gap: var(--sb-space-4);
   padding-inline: var(--app-gutter);
-  border-block-end: var(--sb-x-sebaro-layer-line-width) solid var(--sb-x-sebaro-layer-line-color);
 }
 .app-room-head > .sb-lockup {
   margin-inline-end: var(--sb-space-0);
@@ -120,19 +141,20 @@
     white-space: nowrap;
   }
 }
-/* the zone's bar of a wide page in the page's gutter; in a page's one column it keeps sebaro's own */
-.app-main--wide .sb-primary-action-bar {
-  padding-inline: var(--app-gutter);
-}
 /* the data-path line stands directly under its action: in the zone's wide form (state sentence at the start, action
    at the end) it takes a row of its own, under the action */
 .app-page .sb-primary-action-bar > .sb-action-hint {
   flex: 1 1 100%;
-  margin: 0;
-  text-align: end;
+}
+@media (min-width: 40rem) {
+  .app-page .sb-primary-action-bar > .sb-action-hint {
+    margin: 0;
+    text-align: end;
+  }
 }
 /* the state of the team at the top of its room, large (A7 in docs/sebaro-luecken.md): the sentence, and under it
-   who is here and what to do now. No colour and no bar. In the room's one column, in the column's gutter */
+   who is here and what to do now. While a pulse runs, the view's one Spur stands
+   between them. In the room's one column, in the column's gutter */
 .app-state {
   padding: var(--sb-space-6) var(--sb-spacing-gutter) var(--sb-space-4);
 }
@@ -172,6 +194,10 @@
 .app-muted {
   color: var(--sb-color-text-muted);
 }
+/* the start's action stands at the container's edge in a wide window: its light runs on past that edge */
+.app-hero {
+  overflow-x: visible;
+}
 /* the start's pair of text and picture, and its rows of steps and reasons: one under the other on a phone, side by
    side where there is room */
 .app-landing-pair,
@@ -199,15 +225,16 @@
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   }
 }
-/* the picture of a team room on the start: a frame with the room's parts in it, and its caption under it */
+/* the picture of a team room on the start: a tile with the room's parts in it, and its caption under it */
 .app-preview {
   margin: 0;
 }
 .app-preview__frame {
-  border: var(--sb-border-width-control) solid var(--sb-color-border-strong);
-  border-radius: var(--sb-radius-container);
-  padding-block: var(--sb-space-4);
-  background: var(--sb-color-bg);
+  padding-inline: var(--sb-space-0);
+}
+.app-preview__frame > .sb-list-header,
+.app-preview__frame .sb-list-row {
+  padding-inline: var(--sb-spacing-gutter);
 }
 .app-preview__team,
 .app-preview__state {
@@ -227,12 +254,6 @@
   font: var(--sb-type-caption);
   letter-spacing: var(--sb-type-caption-tracking);
 }
-/* the tone's choice in the settings: two short words, no wider than they need (no sebaro token: the width of two
-   short words; a rem, so it grows with the text) */
-.app-tone {
-  max-inline-size: 16rem;
-}
-
 /* a tool at the end of a row whose whole face is a link (the row's menu): above the link, so a press reaches it */
 .app-row-tool {
   position: relative;
@@ -240,7 +261,7 @@
 
 /* the choice of the question catalogue on `/neu`: one group of option fields, a row each, with the catalogue's
    name and under it what it is for. The sentence stands under the name, not under the round mark (no sebaro token:
-   the radio's mark is 20 px in sebaro.css, then the radio's gap). Flat rows with hairlines, as every list. After
+   the radio's mark is 20 px in sebaro.css, then the radio's gap). After
    IdeaBeam's choice of a method (docs/HERKUNFT.md) */
 .app-catalogues {
   min-inline-size: 0;
@@ -249,18 +270,11 @@
   border: 0;
 }
 .app-catalogues > legend {
+  margin-block-end: var(--sb-space-2);
   padding: 0;
 }
 .app-catalogue {
-  position: relative;
-  padding-block: var(--sb-space-2) var(--sb-space-3);
-}
-.app-catalogue + .app-catalogue::before {
-  content: "";
-  position: absolute;
-  inset-block-start: 0;
-  inset-inline: 0;
-  border-block-start: var(--sb-border-width-hairline) solid var(--sb-color-border);
+  padding: var(--sb-space-1) var(--sb-space-3) var(--sb-space-3);
 }
 .app-catalogue__choice {
   display: flex;
@@ -274,17 +288,9 @@
   max-inline-size: var(--sb-size-measure-prose);
 }
 
-/* the cards of the team's catalogue in its room: flat rows, the title with its tag and under it the two poles. The
-   room's parts stand in the column's gutter, so the list's own heading and rows take none of their own, and the
-   hairline between rows starts where the text does (as on IdeaBeam's wall) */
+/* the cards of the team's catalogue in its room: rows of a list, the title with its tag and under it the two poles */
 .app-cards .sb-list-row__meta {
   white-space: normal;
-}
-:is(.app-cards, .app-moderation) :is(.sb-list-header, .sb-list-row) {
-  padding-inline: var(--sb-space-0);
-}
-.app-cards .sb-list-row + .sb-list-row::before {
-  inset-inline-start: var(--sb-space-0);
 }
 .app-cards .sb-list-row__title {
   display: flex;
@@ -292,43 +298,35 @@
   align-items: baseline;
   gap: var(--sb-space-2);
 }
-/* the moderation's part of the room: its sentence, and under it its two actions side by side. An area of the same
-   shape that is not the moderation's (the rhythm of the pulse, saving the history) is `app-area` */
-.app-moderation,
-.app-area {
-  padding: var(--sb-space-2) var(--sb-spacing-gutter) var(--sb-space-2);
+/* the sentence between a part's heading and its tile, and the one under a table: in line with the words of the tile */
+.app-lead {
+  margin: 0;
+  padding-inline: var(--sb-space-4);
+  padding-block-end: var(--sb-space-2);
+  color: var(--sb-color-text-muted);
 }
-.app-area .sb-list-header {
-  padding-inline: var(--sb-space-0);
+/* a tile of a view: its paragraphs keep the tile's own gap, and a text action starts where its words do */
+.app-main .sb-card > p {
+  margin: 0;
 }
-.app-moderation__actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--sb-space-2);
-  margin-block-start: var(--sb-space-3);
+.app-main .sb-card .sb-text-action {
+  margin-inline-start: calc(-1 * var(--sb-space-2));
 }
-
-/* the rounds that are over, in the room: flat rows like the cards, the newest first */
-.app-rounds :is(.sb-list-header, .sb-list-row) {
-  padding-inline: var(--sb-space-0);
-}
-.app-rounds a.sb-list-row__title {
-  color: var(--sb-color-link);
+/* the facts of „Einstellungen“ stand in the column's edges, as the lists beside them do */
+.app-main .sb-container > .sb-meta-list {
+  margin-inline: 0;
 }
 
-/* answering a pulse (a flow): the steps above, „Frage 2 von 5“, the card's title, its two poles, then the three
-   steps of the scale as rows of radio buttons, each with its sign and word. The sign is the word's companion, never
-   the only difference (the radio's own states are sebaro's) */
+/* answering a pulse (a flow): the steps above (Steps of the copy), then one tile with the card's title, its two poles
+   and the three steps of the scale as rows of radio buttons, each with its sign and word. The sign is the word's
+   companion, never the only difference (the radio's own states are sebaro's) */
 .app-flow {
   display: grid;
-  gap: var(--sb-space-3);
-  padding-block: var(--sb-space-2);
+  gap: var(--sb-space-4);
 }
-.app-flow__head {
-  margin: 0;
-  font: var(--sb-type-caption);
-  letter-spacing: var(--sb-type-caption-tracking);
-  color: var(--sb-color-text-muted);
+.app-flow__back {
+  justify-self: start;
+  margin-inline-start: calc(-1 * var(--sb-space-2));
 }
 .app-flow__title {
   margin: 0;
@@ -370,7 +368,7 @@
   flex: none;
 }
 
-/* the cards a pulse asks, on its start: a row each, with a hairline between */
+/* the cards a pulse asks, on its start: rows of a list, each with its box */
 .app-pick {
   min-inline-size: 0;
   margin: 0;
@@ -380,21 +378,18 @@
 .app-pick > legend {
   padding: 0;
 }
-.app-pick__row {
-  position: relative;
+.app-pick > .sb-list {
+  margin-block: var(--sb-space-2);
 }
-.app-pick__row + .app-pick__row::before {
-  content: "";
-  position: absolute;
-  inset-block-start: 0;
-  inset-inline: 0;
-  border-block-start: var(--sb-border-width-hairline) solid var(--sb-color-border);
+.app-pick .sb-checkbox {
+  grid-column: 1 / -1;
 }
 
-/* a round's result: the date as the head, then each card, the least agreed first, with its spread as a tag, its sums
+/* a round's result: the date as the head, then each card on its tile, the least agreed first, with its spread as a tag, its sums
    on share rows and how it moved. Share rows after sebaro's part „Chart“ (not in the copy: docs/sebaro-luecken.md):
-   the label, the number as text, and a grey bar on a grey track, square ends, in the fixed order gut, geht so,
-   schlecht. Never a colour for good or bad. The label's column is at least 7rem, so the bars of a card start in one
+   the label, the number as text, and a grey bar on the quiet track of sebaro's bars, in the fixed order gut, geht so,
+   schlecht. Never a colour for good or bad, and never the
+   app colour, which is the Spur's alone. The label's column is at least 7rem, so the bars of a card start in one
    line (no sebaro token: the width of „Schlecht“ with its sign), the count's column 2.5ch (no sebaro token: two
    figures, right-aligned) */
 .app-result__head {
@@ -403,18 +398,11 @@
   letter-spacing: var(--sb-type-headline-tracking);
 }
 .app-result {
-  margin-block-start: var(--sb-space-3);
-}
-.app-result__card {
-  position: relative;
-  padding-block: var(--sb-space-4);
-}
-.app-result__card + .app-result__card::before {
-  content: "";
-  position: absolute;
-  inset-block-start: 0;
-  inset-inline: 0;
-  border-block-start: var(--sb-border-width-hairline) solid var(--sb-color-border);
+  display: grid;
+  gap: var(--sb-space-3);
+  margin: var(--sb-space-4) 0;
+  padding: 0;
+  list-style: none;
 }
 .app-result__title {
   display: flex;
@@ -456,7 +444,9 @@
 .app-share__track {
   display: block;
   block-size: var(--sb-space-2);
-  background: var(--sb-color-border);
+  background: var(--sb-color-track);
+  border-radius: var(--sb-radius-small);
+  overflow: hidden;
 }
 .app-share__fill {
   display: block;
@@ -482,7 +472,7 @@
 }
 
 /* the history (stage 4): sebaro's table in its own scrolling box. The card's name stays at the left edge while the
-   rounds scroll (the background of the page under it, so the cells pass beneath). A column head is the round and its
+   rounds scroll (the tile's own ground under it, so the cells pass beneath). A column head is the round and its
    answers on two lines; a cell the numbers gut · geht so · schlecht in tabular figures and the spread under them. A
    round's column is at least 8rem (no sebaro token: „Check vom 04.12.2026“ in the label's size) */
 .app-history {
@@ -495,7 +485,7 @@
   position: sticky;
   inset-inline-start: 0;
   z-index: 1;
-  background: var(--sb-color-bg);
+  background: var(--sb-elevation-level-1-surface);
 }
 .app-history thead th:not(:first-child),
 .app-history td {
@@ -514,13 +504,20 @@
   letter-spacing: var(--sb-type-caption-tracking);
   color: var(--sb-color-text-muted);
 }
+/* the sentence under the table, and the key at the end of the view */
+.app-history__unasked {
+  margin-block-start: var(--sb-space-2);
+}
+.app-history__save {
+  margin-block-start: var(--sb-space-4);
+}
 .app-history__counts {
   font-variant-numeric: var(--sb-type-numeric-variant);
   white-space: nowrap;
 }
 
-/* the one place of the toast: sebaro draws the toast, the app places it; at the bottom of its pane, above the
-   action zone and the navigation, never covering them. The place takes no room: the toast stands over the content */
+/* the one place of the toast: sebaro draws the toast, the app places it; at the bottom of the window, above
+   the action zone, never covering it. The place takes no room: the toast stands over the content */
 .app-toast-place {
   position: sticky;
   inset-block-end: calc(var(--sb-bottom-block-size, var(--sb-space-0)) + var(--sb-space-4));
@@ -549,15 +546,14 @@
   }
 }
 
-/* the live check (pages/Check.tsx): the card's steps above as numbers, the card, the choice or the sums, then the
-   moderation's action and the optional name, each with room above */
+/* the live check (pages/Check.tsx): the card's steps above as numbers, then one tile with the card, the choice or the
+   sums and the moderation's action, and one with the optional name */
 .app-check {
   display: grid;
-  gap: var(--sb-space-3);
+  gap: var(--sb-space-4);
 }
 .app-check__revealed,
-.app-check__action,
-.app-check__name {
+.app-check__action {
   margin-block-start: var(--sb-space-4);
 }
 .app-check__action {

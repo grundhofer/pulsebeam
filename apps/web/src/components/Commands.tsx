@@ -17,7 +17,7 @@ type Props = {
 export function Commands({ places }: Props) {
   const { t } = useTranslation();
   const navigate = useNavigate();
-  const { theme, tone, language } = useChoices();
+  const { theme, language } = useChoices();
   const { reduceMotion, setReduceMotion } = useAppearance();
   const [open, setOpen] = useState(false);
 
@@ -34,7 +34,6 @@ export function Commands({ places }: Props) {
   }, []);
 
   const go = (to: string) => () => void navigate(to);
-  const [, warm] = tone;
   const groups: PaletteGroup[] = [
     {
       label: t("commands.places"),
@@ -54,12 +53,6 @@ export function Commands({ places }: Props) {
           checked,
           run: choose,
         })),
-        {
-          id: "app-cmd-warm",
-          label: t("commands.warm"),
-          checked: warm.checked,
-          run: () => (warm.checked ? tone[0] : warm).choose(),
-        },
         {
           id: "app-cmd-motion",
           label: t("settings.motion"),

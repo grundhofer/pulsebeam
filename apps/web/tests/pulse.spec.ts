@@ -8,6 +8,8 @@ import { answerPulse, enter, makeTeam, startPulse } from "./app";
 test.use({ reducedMotion: "reduce" });
 
 const sentence = (page: Page) => page.locator(".app-state__sentence");
+/** How many have answered: the room's one Spur. */
+const answered = (page: Page) => page.locator(".sb-spur");
 const primary = (page: Page) => page.locator(".sb-bottom-block .sb-primary-action");
 
 /** A member's browser in the team's room. */
@@ -23,7 +25,7 @@ async function answer(page: Page, steps: string[]) {
   await primary(page).click();
   await expect(page.locator("[data-sb-view] h1")).toHaveText("Puls beantworten");
   for (const [index, step] of steps.entries()) {
-    await expect(page.getByText(`Frage ${index + 1} von ${steps.length}`, { exact: true })).toBeVisible();
+    await expect(page.getByText(`Frage ${index + 1} von ${steps.length} ·`)).toBeVisible();
     await page.getByRole("radio", { name: step, exact: true }).check();
     await primary(page).click();
   }
@@ -54,7 +56,7 @@ test("the moderation starts a pulse, three browsers answer it, it closes, and ev
   await page.getByLabel("Läuft").selectOption("2");
   await primary(page).click();
   await expect(sentence(page)).toHaveText(/^Puls läuft bis /);
-  await expect(page.getByText("0 von 7 haben geantwortet")).toBeVisible();
+  await expect(answered(page)).toHaveText("0 von 7 haben geantwortet");
 
   const members = [];
   for (let index = 0; index < 3; index += 1) {
@@ -69,8 +71,8 @@ test("the moderation starts a pulse, three browsers answer it, it closes, and ev
   await answer(b.page, ["Gut", "Geht so", "Schlecht", "Gut", "Gut"]);
   await answer(c.page, ["Geht so", "Schlecht", "Schlecht", "Gut", "Gut"]);
   // the room hears how many, never who or what
-  await expect(page.getByText("3 von 7 haben geantwortet")).toBeVisible();
-  await expect(a.page.getByText("3 von 7 haben geantwortet")).toBeVisible();
+  await expect(answered(page)).toHaveText("3 von 7 haben geantwortet");
+  await expect(answered(a.page)).toHaveText("3 von 7 haben geantwortet");
 
   await primary(page).click();
   await page.locator('#app-dlg-close button[value="confirm"]').click();
@@ -95,7 +97,7 @@ test("with two answers the pulse keeps nothing, and everybody hears so", async (
   await answerPulse(page, teamId, roundId, "good");
   await answerPulse(page, teamId, roundId, "bad");
   await enter(page, teamId, adminToken);
-  await expect(page.getByText("2 von 7 haben geantwortet")).toBeVisible();
+  await expect(answered(page)).toHaveText("2 von 7 haben geantwortet");
   const other = await member(browser, teamId);
   await primary(page).click();
   await expect(page.locator("#app-dlg-close")).toContainText("Bisher haben erst 2 geantwortet.");

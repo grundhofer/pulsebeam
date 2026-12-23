@@ -5,7 +5,7 @@
 // spread as a word, „zu wenige“ where the round kept nothing, or a dash where it did not ask the card: a card of the
 // check outside the pulse stands only at the checks' dates. On a phone the table scrolls sideways inside its own named
 // box, the card's name stays at the left edge. Under it the cards no round asked, the actions of the checks with
-// their tick, and „Verlauf als Markdown sichern“, outlined: a history has no primary action. Only sums, as everywhere.
+// their tick, and „Verlauf als Markdown sichern“, a quiet key: a history has no primary action. Only sums, as everywhere.
 import { useTranslation } from "react-i18next";
 import { Link, useParams } from "react-router";
 import { CATALOGUES } from "@pulsebeam/catalogs";
@@ -134,7 +134,9 @@ export default function History() {
           </table>
         </div>
         {history.unasked.length > 0 && (
-          <p className="app-muted">{t("history.unasked", { cards: fmt.list(lang, history.unasked.map(title)) })}</p>
+          <p className="app-lead app-history__unasked">
+            {t("history.unasked", { cards: fmt.list(lang, history.unasked.map(title)) })}
+          </p>
         )}
       </div>
 
@@ -143,7 +145,7 @@ export default function History() {
           <h2 className="sb-list-header" id="app-h-history-actions">
             {t("check.actions")}
           </h2>
-          <p className="app-muted">{t("history.actionsLead")}</p>
+          <p className="app-lead">{t("history.actionsLead")}</p>
           <ul className="sb-list">
             {[...actions].reverse().map((action) => {
               const from = rounds.find((round) => round.id === action.round);
@@ -167,13 +169,11 @@ export default function History() {
         </section>
       )}
 
-      <section className="app-area" aria-label={t("history.markdown")}>
-        <div className="app-moderation__actions">
-          <button className="sb-secondary-action" type="button" onClick={save}>
-            {t("history.markdown")}
-          </button>
-        </div>
-      </section>
+      <p className="sb-container app-history__save">
+        <button className="sb-secondary-action" type="button" onClick={save}>
+          {t("history.markdown")}
+        </button>
+      </p>
     </View>
   );
 }

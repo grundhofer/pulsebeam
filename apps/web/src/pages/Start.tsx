@@ -51,7 +51,7 @@ function Preview() {
   ] as const;
   return (
     <figure className="app-preview">
-      <div className="app-preview__frame" role="img" aria-label={t("landing.preview.label")}>
+      <div className="sb-card app-preview__frame" role="img" aria-label={t("landing.preview.label")}>
         <p className="app-preview__team">{t("landing.preview.team")}</p>
         <p className="app-preview__state">{t("landing.preview.state")}</p>
         <p className="sb-list-header">{t("landing.preview.here")}</p>
@@ -88,7 +88,7 @@ export default function Start() {
 
   return (
     <View name="start" type="overview" title={t("landing.tab")} wide ownHeading>
-      <section className="sb-container sb-section" aria-labelledby="app-h-claim">
+      <section className="sb-container sb-section app-hero" aria-labelledby="app-h-claim">
         <div className="sb-stack sb-stack--group">
           <h1 id="app-h-claim" tabIndex={-1}>
             {t("landing.claim")}
@@ -136,8 +136,8 @@ export default function Start() {
         <p className="sb-page-lead__text app-measure">{t("landing.howRoles")}</p>
         <ol className="app-landing-grid app-landing-grid--three">
           {STEPS.map((step) => (
-            <li className="sb-stack" key={step}>
-              <h3>{t(`landing.steps.${step}.title`)}</h3>
+            <li className="sb-card" key={step}>
+              <h3 className="sb-card__title">{t(`landing.steps.${step}.title`)}</h3>
               <p>{t(`landing.steps.${step}.text`)}</p>
             </li>
           ))}
@@ -151,8 +151,8 @@ export default function Start() {
         <p className="sb-page-lead__text app-measure">{t("landing.cataloguesLead")}</p>
         <ul className="app-landing-grid app-landing-grid--two">
           {Object.values(CATALOGUES).map((catalogue) => (
-            <li className="sb-stack" key={catalogue.id}>
-              <h3>{catalogue.name[lang]}</h3>
+            <li className="sb-card" key={catalogue.id}>
+              <h3 className="sb-card__title">{catalogue.name[lang]}</h3>
               <p>{catalogue.summary[lang]}</p>
               <p>
                 <Link to={PUBLIC_PATHS[catalogue.id][lang]}>
@@ -170,8 +170,8 @@ export default function Start() {
         </h2>
         <ul className="app-landing-grid app-landing-grid--two">
           {WHY.map((key) => (
-            <li className="sb-stack" key={key}>
-              <h3>{t(`landing.why.${key}.title`)}</h3>
+            <li className="sb-card" key={key}>
+              <h3 className="sb-card__title">{t(`landing.why.${key}.title`)}</h3>
               <p>{t(`landing.why.${key}.text`)}</p>
             </li>
           ))}
@@ -191,7 +191,7 @@ export default function Start() {
                   <details className="sb-faq__item" id={faqId(key)} key={key}>
                     <summary className="sb-faq__question">
                       <span>{t(`landing.faq.${key}.q`)}</span>
-                      <Icon name="chevron-down" />
+                      <Icon name="chevron-down" className="sb-faq__chevron" />
                     </summary>
                     <div className="sb-faq__answer">
                       <p>{t(`landing.faq.${key}.a`)}</p>

@@ -39,7 +39,7 @@ test("make a team by keyboard, with the error first, and arrive in its room as t
   await expect(heading(page)).toHaveText("Team anlegen");
   await expect(heading(page)).toBeFocused();
   // the primary action stays enabled; its press names what is missing and focuses the field
-  await tabTo(page, page.locator('#app-form button[type="submit"]'));
+  await tabTo(page, page.locator('.sb-bottom-block button[type="submit"]'));
   await page.keyboard.press("Enter");
   await expect(page.locator("#app-f-name")).toBeFocused();
   await expect(page.locator("#app-f-name-error")).toHaveText("Name des Teams fehlt.");

@@ -124,7 +124,7 @@ export default function PulseStart() {
               </p>
               <ul className="sb-list">
                 {catalogue.cards.map((card) => (
-                  <li key={card.id} className="app-pick__row">
+                  <li key={card.id} className="sb-list-row">
                     <label className="sb-checkbox">
                       <input
                         type="checkbox"

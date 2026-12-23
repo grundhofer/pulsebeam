@@ -12,7 +12,8 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-const submit = () => fireEvent.click(screen.getByRole("button", { name: /Team anlegen|Noch mal versuchen/ }));
+const submit = () =>
+  fireEvent.click(screen.getByRole("button", { name: /Erst Namen eingeben|Team anlegen|Noch mal versuchen/ }));
 const typeName = (value: string) => fireEvent.change(screen.getByLabelText("Name des Teams"), { target: { value } });
 const typeSize = (value: string) => fireEvent.change(screen.getByLabelText("Teamgröße"), { target: { value } });
 

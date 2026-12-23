@@ -63,9 +63,9 @@ Starter unverändert hat, sind hier mit „Starter“ bezeichnet; sie gleichen d
 
 | Datei | Quelle | Wie |
 |---|---|---|
-| `src/sebaro/**` | Starter v3.1.3 `src/sebaro/` | 1:1, nie ändern |
+| `src/sebaro/**` | Starter v3.1.3 `src/sebaro/`, seit dem 23.12.2026 v5.0.0 | 1:1, nie ändern |
 | `BLUEPRINT.md`, `DEPLOY-*.md`, `SHARE-IMAGE.md` | Starter v3.1.3 | 1:1 |
-| `sebaro.product.json` | `apps/web/sebaro.product.json` | angepasst (Name, Kachel `collaboration`, vorläufiges Zeichen) |
+| `sebaro.product.json` | `apps/web/sebaro.product.json` | angepasst (Name, Kachel `collaboration`, eigenes Zeichen) |
 | `sebaro-product/**` | – | geschrieben vom Kit der Kopie (`pnpm sebaro:build`) |
 | `package.json`, `vite.config.ts`, `index.html`, `eslint.config.js`, `tsconfig.json` | gleiche Pfade | angepasst (ohne Anthropics Client und `uqr`; CSP nur eigene Herkunft) |
 | `playwright.config.ts` | gleicher Pfad | angepasst: der Port ist 4173, außer `PW_PORT` nennt einen anderen |
@@ -73,7 +73,7 @@ Starter unverändert hat, sind hier mit „Starter“ bezeichnet; sie gleichen d
 | `static/_headers`, `static/robots.txt` | gleiche Pfade | angepasst (`/t/*`, ohne Anbieter) |
 | `src/components/View.tsx` | gleicher Pfad | angepasst (`wall` → `room`) |
 | `src/components/SiteHeader.tsx`, `Shell.tsx`, `Commands.tsx`, `CopyKey.tsx` | gleiche Pfade | angepasst |
-| `src/components/More.tsx`, `ErrorView.tsx`, `SignTile.tsx`, `Segmented.tsx`, `choices.ts` | gleiche Pfade | 1:1 |
+| `src/components/More.tsx`, `ErrorView.tsx`, `SignTile.tsx`, `choices.ts` | gleiche Pfade | 1:1, seit sebaro v5 ohne den Farbton |
 | `src/content/operator.ts`, `parts.tsx`, `imprint.*.tsx` | gleiche Pfade | angepasst (Platzhalter für Freigabe, Zone, Repository) |
 | `src/content/privacy.*.tsx`, `accessibility.*.tsx` | gleiche Pfade | Muster: Aufbau übernommen, Inhalt für Etappe 1 neu |
 | `src/lib/socket.ts`, `links.ts`, `api.ts`, `input.ts` | gleiche Pfade | angepasst |

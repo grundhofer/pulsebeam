@@ -1,14 +1,12 @@
-// appearance.ts: the chosen theme, tone and motion setting. The values live on <html> and in localStorage
+// appearance.ts: the chosen theme and motion setting. The values live on <html> and in localStorage
 // (lib/appearance.ts); the store lets the views follow them.
 import { create } from "zustand";
-import { readSetting, writeSetting, type Theme, type Tone } from "../lib/appearance";
+import { readSetting, writeSetting, type Theme } from "../lib/appearance";
 
 type Appearance = {
   theme: Theme;
-  tone: Tone;
   reduceMotion: boolean;
   setTheme(theme: Theme): void;
-  setTone(tone: Tone): void;
   setReduceMotion(on: boolean): void;
 };
 
@@ -19,15 +17,10 @@ const themeNow = (): Theme => {
 
 export const useAppearance = create<Appearance>()((set) => ({
   theme: themeNow(),
-  tone: readSetting("tone") === "warm" ? "warm" : "cool",
   reduceMotion: readSetting("motion") === "reduce",
   setTheme(theme) {
     writeSetting("theme", theme === "system" ? null : theme);
     set({ theme });
-  },
-  setTone(tone) {
-    writeSetting("tone", tone === "warm" ? "warm" : null);
-    set({ tone });
   },
   setReduceMotion(on) {
     writeSetting("motion", on ? "reduce" : null);

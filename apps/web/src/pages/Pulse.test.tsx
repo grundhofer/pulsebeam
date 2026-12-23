@@ -99,7 +99,11 @@ test("a running pulse: until when and how many, never who; a member's next step 
   const socket = await enter(`/t/${TEAM}`, sync("member", open));
   await screen.findByRole("heading", { level: 1, name: "Team Nord" });
   expect(sentence()).toMatch(/^Puls läuft bis Freitag, 4\. Dezember um \d\d:00$/);
-  expect(screen.getByText("2 von 7 haben geantwortet")).toBeTruthy();
+  // the view's one Spur: the count, its share of the team's size, and the words
+  const spur = document.querySelector<HTMLElement>(".sb-spur");
+  expect(spur?.textContent).toBe("2 von 7 haben geantwortet");
+  expect(spur?.querySelector(".sb-spur__line")).toBeTruthy();
+  expect(Number(spur?.style.getPropertyValue("--sb-value"))).toBeCloseTo(2 / 7);
   expect(document.querySelector("[data-sb-view]")?.getAttribute("data-sb-view-type")).toBe("overview");
   expect(primary()?.textContent).toBe("Puls beantworten");
   expect(primary()?.getAttribute("href")).toBe(`/t/${TEAM}/puls`);
@@ -108,6 +112,8 @@ test("a running pulse: until when and how many, never who; a member's next step 
   socket.tell({ type: "round.progress", roundId: ROUND, answers: 8 });
   expect(await screen.findByText("8 von 7 haben geantwortet")).toBeTruthy();
   expect(screen.getByText(/Mehr Antworten als Personen im Team/)).toBeTruthy();
+  // more answers than people: no share of a fixed whole, so no line
+  expect(document.querySelector(".sb-spur")).toBeNull();
 });
 
 test("the moderation closes a running pulse, and the dialog says when too few answered", async () => {
@@ -173,10 +179,11 @@ test("answering: one card per step, a step must be chosen, the answer goes out w
   const socket = await enter(`/t/${TEAM}/puls`, sync("member", open));
   expect(await screen.findByRole("heading", { level: 1, name: "Puls beantworten" })).toBeTruthy();
   expect(document.querySelector("[data-sb-view]")?.getAttribute("data-sb-view-type")).toBe("flow");
-  expect(screen.getByText("Frage 1 von 5")).toBeTruthy();
+  expect(screen.getByText("Frage 1 von 5 · Ziel")).toBeTruthy();
   expect(screen.getByRole("heading", { level: 2, name: "Ziel" })).toBeTruthy();
-  // no step chosen: the reason, and nothing goes on
-  fireEvent.click(screen.getByRole("button", { name: "Weiter: Frage 2" }));
+  // no step chosen: the action waits and says so; pressed, it gives the reason, and nothing goes on
+  expect(primary()?.hasAttribute("data-sb-waiting")).toBe(true);
+  fireEvent.click(screen.getByRole("button", { name: "Erst eine Stufe wählen" }));
   expect(await screen.findByText("Wähl eine der drei Stufen.")).toBeTruthy();
   const steps = ["Gut", "Schlecht", "Geht so", "Gut", "Schlecht"];
   for (const [index, step] of steps.entries()) {
@@ -224,7 +231,7 @@ test("starting a new pulse while on the answer page clears a previous validation
   serve();
   const socket = await enter(`/t/${TEAM}/puls`, sync("member", open));
   await screen.findByRole("heading", { level: 1, name: "Puls beantworten" });
-  fireEvent.click(screen.getByRole("button", { name: "Weiter: Frage 2" }));
+  fireEvent.click(screen.getByRole("button", { name: "Erst eine Stufe wählen" }));
   expect(await screen.findByText("Wähl eine der drei Stufen.")).toBeTruthy();
   const nextRound: OpenRound = { ...open, id: "99".repeat(16) };
   socket.tell(sync("member", nextRound));

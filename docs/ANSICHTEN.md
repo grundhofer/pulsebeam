@@ -1,12 +1,13 @@
 # Ansichten
 
-Jede Ansicht mit ihrem Sichttyp aus sebaros `design/views.md` und ihrer Hauptaktion. Stand: Etappe 5 (PLAN.md 5).
+Jede Ansicht mit ihrem Sichttyp aus sebaros `design/views.md` und ihrer Hauptaktion. Stand: Etappe 5 (PLAN.md 5), im
+Aussehen von sebaro v5 (unten).
 Der Grund, warum es das Produkt gibt, ist der **Check live** (Kernsicht, PLAN.md 3.6), gebaut mit Etappe 3.
 
 | Ansicht | Adresse | Typ | Hauptaktion | Gebaut |
 |---|---|---|---|---|
 | Start | `/` | `overview` als Startseite | „Team anlegen“ | Etappe 1 |
-| Team anlegen | `/neu` | `form` | „Team anlegen“ | Etappe 1 |
+| Team anlegen | `/neu` | `form` | „Team anlegen“, ohne Namen wartend „Erst Namen eingeben“ | Etappe 1 |
 | **Team-Raum** | `/t/:id` | `state-empty` („Noch keine Runde“), sonst `overview` | je Rolle und Stand, siehe unten; nach neuer Fassung „Neu laden“ | Etappe 1, Puls in Etappe 2 |
 | Team-Raum lädt | `/t/:id` | `state-loading` | keine | Etappe 1 |
 | Unbekanntes oder gelöschtes Team, Raum voll | `/t/:id` | `state-error` | keine | Etappe 1 |
@@ -17,7 +18,7 @@ Der Grund, warum es das Produkt gibt, ist der **Check live** (Kernsicht, PLAN.md
 | Impressum, Datenschutz, Barrierefreiheit | `/impressum`, `/datenschutz`, `/barrierefreiheit` | `read` | keine | Etappe 1, Texte als Entwurf |
 | Unbekannte Adresse | jede andere | `state-error` | keine | Etappe 1 (Starter) |
 | Katalog-Seiten | `/team-check`, `/devex-check`, englisch `/en/team-check`, `/en/devex-check` | `overview` als Startseite eines Katalogs (nicht `read`: eine Lese-Seite hat keine Hauptaktion, und sebaros Prüfung der Sicht lehnt eine ab) | „Team mit dem Team-Check anlegen“ (`/neu?katalog=team`) | Etappe 5 |
-| Puls beantworten | `/t/:id/puls` | `flow` | „Weiter: Frage 2“, am Ende „Absenden“ | Etappe 2 |
+| Puls beantworten | `/t/:id/puls` | `flow` | „Weiter: Frage 2“, am Ende „Absenden“, ohne Wahl wartend „Erst eine Stufe wählen“ | Etappe 2 |
 | Danke nach dem Beantworten | `/t/:id/puls` | `result` | „Zurück zum Team“ | Etappe 2 |
 | Kein Puls läuft | `/t/:id/puls` | `state-empty` | „Zurück zum Team“ | Etappe 2 |
 | Puls starten | `/t/:id/puls/neu` | `form` | „Puls starten“ | Etappe 2 |
@@ -26,11 +27,26 @@ Der Grund, warum es das Produkt gibt, ist der **Check live** (Kernsicht, PLAN.md
 | Kein Check läuft | `/t/:id/check` | `state-empty` | „Zurück zum Team“ | Etappe 3 |
 | Ergebnis einer Runde (Puls oder Check) | `/t/:id/runde/:round` | `result` | „Als Markdown sichern“ | Etappe 2, für den Check erweitert in Etappe 3 |
 | Runde unbekannt oder mit zu wenigen Antworten | `/t/:id/runde/:round` | `state-error` | „Zurück zum Team“ | Etappe 2 |
-| Verlauf | `/t/:id/verlauf` | `history` | keine (`noPrimary`); „Verlauf als Markdown sichern“ umrandet | Etappe 4 |
+| Verlauf | `/t/:id/verlauf` | `history` | keine (`noPrimary`); „Verlauf als Markdown sichern“ als zweite Taste | Etappe 4 |
 | Noch kein Verlauf | `/t/:id/verlauf` | `state-empty` | „Zurück zum Team“ | Etappe 4 |
 | Takt festlegen | `/t/:id/takt` | `form` | „Sichern“ | Etappe 4 |
 | Takt festlegen, nicht möglich (Mitglied) | `/t/:id/takt` | `state-error` | „Zurück zum Team“ | Etappe 4 |
 | Wie PulseBeam anonym bleibt | `/anonym`, englisch `/en/anonymity` | `read` | keine (`noPrimary`) | Etappe 5 |
+
+## Das Aussehen (sebaro v5)
+
+- **Flächen statt Linien:** Listen, Karten, Tabelle und jeder Bereich des Raums stehen auf einer Kachel, die Überschrift
+  darüber. Keine Haarlinien zwischen Zeilen.
+- **Hauptaktion unten rechts,** am Ende der Spalte des Inhalts, auf dem Handy über die ganze Breite; die Fußzeile bleibt
+  das Letzte. Nur sie trägt Licht: ruhig, solange noch Antworten ausstehen („Jetzt schließen“, „Aufdecken“), sonst
+  bereit, nach dem Absenden kurz stark. Fehlt etwas, wartet sie ohne Licht und sagt, was fehlt; ein Druck führt dorthin.
+- **Die Spur** (`sb-spur`, die eine Linie in der App-Farbe) steht nur im Team-Raum, während ein Puls läuft: „3 von 7“
+  mit „haben geantwortet“. Ihr Ganzes ist die Teamgröße und steht fest. Bei mehr Antworten als Personen und im Check
+  live, wo das Ganze die gerade Anwesenden sind, steht nur der Satz, keine Linie.
+- **Ergebnisse und Stufen** bleiben grau auf der ruhigen Spur, nie in der App-Farbe und nie in einer Farbe für gut
+  oder schlecht.
+- **Entfernen mit „Rückgängig“:** „Aus der Liste entfernen“ (Meine Teams) und „Takt entfernen“ wirken sofort, die Meldung
+  bringt alles zurück. „Team löschen“, „Jetzt schließen“ und „Check beenden“ fragen weiter zuerst.
 
 ## Die Seiten, die gefunden werden sollen (Etappe 5)
 
@@ -60,13 +76,14 @@ Der Grund, warum es das Produkt gibt, ist der **Check live** (Kernsicht, PLAN.md
   geht so · schlecht; ein Screenreader liest den Satz „3 gut, 1 geht so, 1 schlecht“) und die Streuung als Wort, „zu
   wenige“ oder einen Strich („nicht gefragt“). Die Frage bleibt beim Scrollen links stehen. Darunter die nie gefragten
   Karten, die Maßnahmen mit „Erledigt“ oder „Offen“ (nur lesen; abgehakt wird im Raum), und „Verlauf als Markdown
-  sichern“ als umrandete Aktion: Ein Verlauf hat keine Hauptaktion.
+  sichern“ als zweite Taste: Ein Verlauf hat keine Hauptaktion.
 - **Takt festlegen** (`form`, nur die Moderation): Wochentag, wie oft (jede Woche bis alle vier Wochen), Uhrzeit. Die
-  Hilfe nennt die Zeitzone des Geräts und den ersten Termin. „Takt entfernen“ als Textaktion, wenn einer gesetzt ist.
+  Hilfe nennt die Zeitzone des Geräts und den ersten Termin. „Takt entfernen“ als Textaktion, wenn einer gesetzt ist; die
+  Meldung danach bietet „Rückgängig“.
 - **Im Team-Raum:** Ohne laufende Runde sagt der Stand „Nächster Puls: Montag, 30. November um 10:00“. Ein Bereich
   „Takt“ nennt den Rhythmus („Alle 2 Wochen am Montag um 10:00“, die Zeitzone nur, wenn sie nicht die des Geräts ist)
-  und hat „Kalenderdatei sichern“ (umrandet) für alle; für die Moderation „Takt ändern“ als Textaktion. Ohne Takt sieht
-  ein Mitglied den Bereich nicht, die Moderation sieht einen Satz und „Takt festlegen“ (umrandet). Unter „Runden“ steht
+  und hat „Kalenderdatei sichern“ für alle; für die Moderation „Takt ändern“ als Textaktion. Ohne Takt sieht
+  ein Mitglied den Bereich nicht, die Moderation sieht einen Satz und „Takt festlegen“. Unter „Runden“ steht
   „Verlauf ansehen“.
 
 ## Der Check live (Etappe 3)
@@ -90,7 +107,7 @@ Der Grund, warum es das Produkt gibt, ist der **Check live** (Kernsicht, PLAN.md
 ## Der Team-Raum seit Etappe 3
 
 - **Ein Check läuft:** Stand „Check läuft · Karte 3 von 10“, Hauptaktion für alle „Zum Check“.
-- **„Check starten“** steht für die Moderation in einem eigenen Bereich „Check im Quartal“ als umrandete Aktion,
+- **„Check starten“** steht für die Moderation in einem eigenen Bereich „Check im Quartal“ als zweite Taste,
   solange keine Runde läuft; die Hauptaktion bleibt „Puls starten“, weil der Puls der häufige Takt ist (PLAN.md 1.3).
   Läuft ein Puls, sagt der Bereich, dass kein Check starten kann.
 - **Maßnahmen:** die Maßnahmen der Checks, die neueste zuerst, mit einem Kästchen zum Abhaken für alle.
@@ -99,8 +116,8 @@ Der Grund, warum es das Produkt gibt, ist der **Check live** (Kernsicht, PLAN.md
 ## Der Team-Raum seit Etappe 2
 
 - **Stand oben, groß (A7):** je nach Lage
-  - es läuft ein Puls: „Puls läuft bis Freitag, 4. Dezember um 12:00“, darunter „3 von 7 haben geantwortet“ (eine
-    Zahl, nie wer), bei mehr Antworten als Personen der Hinweis dazu, dann je Rolle der nächste Schritt;
+  - es läuft ein Puls: „Puls läuft bis Freitag, 4. Dezember um 12:00“, darunter die Spur „3 von 7 haben geantwortet“
+    (eine Zahl, nie wer), bei mehr Antworten als Personen der Hinweis dazu, dann je Rolle der nächste Schritt;
   - der letzte Puls ist vorbei: „Letzter Puls vom 20.11.2026“, darunter Antworten, die uneinigste Karte und
     „Ergebnis ansehen“;
   - der letzte Puls hatte zu wenige Antworten: „Zu wenige Antworten, nichts gespeichert“;
@@ -114,7 +131,7 @@ Der Grund, warum es das Produkt gibt, ist der **Check live** (Kernsicht, PLAN.md
 ## Der Team-Raum in Etappe 1
 
 - **Kopf:** der des Raums (A6): Zeichen und Name als Weg zum Start, der Name des Teams als Titel, „Mehr“ mit
-  „Hell oder Dunkel“, Farbton, Sprache; für die Moderation zuerst „Moderationslink kopieren“, zuletzt „Team löschen“.
+  „Hell oder Dunkel“, Sprache; für die Moderation zuerst „Moderationslink kopieren“, zuletzt „Team löschen“.
 - **Stand oben, groß (A7):** „Noch keine Runde“, darunter Katalog, Teamgröße und wie viele gerade da sind, dann der
   nächste Schritt je Rolle. Bei weniger als fünf Personen der Satz zur Anonymität kleiner Teams.
 - **Moderation** (nur mit dem Admin-Token): wann sich das Team löscht, „Behalten“, „Team löschen“ (fragt zuerst).

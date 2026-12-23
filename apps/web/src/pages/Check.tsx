@@ -176,6 +176,8 @@ export default function Check() {
       className="sb-primary-action"
       type="button"
       aria-keyshortcuts="A"
+      // calm while somebody here has not chosen yet
+      data-sb-light={round.answers < here ? "calm" : undefined}
       onClick={() => useTeam.getState().reveal(round.id, check.card)}
     >
       <span className="sb-primary-action__label">{t("check.reveal")}</span>
@@ -253,156 +255,160 @@ export default function Check() {
             </li>
           ))}
         </ol>
-        <h2 className="app-flow__title">{text.title}</h2>
-        <dl className="app-poles">
-          <div>
-            <dt>{t("team.good")}</dt>
-            <dd>{text.good}</dd>
-          </div>
-          <div>
-            <dt>{t("team.bad")}</dt>
-            <dd>{text.bad}</dd>
-          </div>
-        </dl>
+        <div className="sb-card">
+          <h2 className="app-flow__title">{text.title}</h2>
+          <dl className="app-poles">
+            <div>
+              <dt>{t("team.good")}</dt>
+              <dd>{text.good}</dd>
+            </div>
+            <div>
+              <dt>{t("team.bad")}</dt>
+              <dd>{text.bad}</dd>
+            </div>
+          </dl>
 
-        {!revealed && (
-          <>
-            <fieldset className="app-levels">
-              <legend className="sb-field__label">{t("check.chooseLegend", { card: text.title })}</legend>
-              {levelSchema.options.map((level) => (
-                <label key={level} className="sb-radio app-level">
-                  <input
-                    type="radio"
-                    name={`app-check-${round.id}-${check.card}`}
-                    value={level}
-                    checked={vote === level}
-                    onChange={() => useTeam.getState().vote(round.id, check.card, level)}
-                  />
-                  <Icon name={LEVEL_ICON[level]} size={16} />
-                  <span>{t(`pulse.levels.${level}`)}</span>
-                </label>
-              ))}
-            </fieldset>
-            <p className="app-measure app-muted">
-              {vote === null ? t("check.secret") : t("check.yourChoice", { level: t(`pulse.levels.${vote}`) })}
-            </p>
-            {!admin && vote !== null && <p className="app-measure app-muted">{t("check.waitReveal")}</p>}
-            {admin && (
-              <p>
-                {next !== null && (
-                  <button
-                    className="sb-text-action"
-                    type="button"
-                    onClick={() => useTeam.getState().showCard(round.id, next)}
-                  >
-                    {t("check.skip")}
+          {!revealed && (
+            <>
+              <fieldset className="app-levels">
+                <legend className="sb-field__label">{t("check.chooseLegend", { card: text.title })}</legend>
+                {levelSchema.options.map((level) => (
+                  <label key={level} className="sb-radio app-level">
+                    <input
+                      type="radio"
+                      name={`app-check-${round.id}-${check.card}`}
+                      value={level}
+                      checked={vote === level}
+                      onChange={() => useTeam.getState().vote(round.id, check.card, level)}
+                    />
+                    <Icon name={LEVEL_ICON[level]} size={16} />
+                    <span>{t(`pulse.levels.${level}`)}</span>
+                  </label>
+                ))}
+              </fieldset>
+              <p className="app-measure app-muted">
+                {vote === null ? t("check.secret") : t("check.yourChoice", { level: t(`pulse.levels.${vote}`) })}
+              </p>
+              {!admin && vote !== null && <p className="app-measure app-muted">{t("check.waitReveal")}</p>}
+              {admin && (
+                <p>
+                  {next !== null && (
+                    <button
+                      className="sb-text-action"
+                      type="button"
+                      onClick={() => useTeam.getState().showCard(round.id, next)}
+                    >
+                      {t("check.skip")}
+                    </button>
+                  )}{" "}
+                  <button className="sb-text-action" type="button" onClick={() => setAsking(true)}>
+                    {t("check.end")}
                   </button>
-                )}{" "}
-                <button className="sb-text-action" type="button" onClick={() => setAsking(true)}>
-                  {t("check.end")}
-                </button>
-              </p>
-            )}
-          </>
-        )}
-
-        {revealed && current !== undefined && (
-          <div className="app-check__revealed">
-            {current.result === null ? (
-              <>
-                <p className="app-result__title">{t("check.few")}</p>
-                <p className="app-measure app-muted">{t("check.fewText")}</p>
-              </>
-            ) : (
-              <>
-                <p className="app-result__title">
-                  <span className="sb-tag">{t(`pulse.spread.${current.result.spread}`)}</span>
                 </p>
-                <Shares result={current.result} />
-              </>
-            )}
-          </div>
-        )}
-
-        {revealed && admin && (
-          <form className="app-check__action" noValidate onSubmit={saveAction}>
-            <Field
-              id="app-check-action"
-              label={t("check.action")}
-              optional={t("common.optional")}
-              help={
-                action === undefined && actionsOfRound >= MAX_ACTIONS
-                  ? t("check.actionLimit", { max: MAX_ACTIONS })
-                  : t("check.actionHelp", { max: MAX_ACTIONS })
-              }
-            >
-              {(control) => (
-                <input
-                  {...control}
-                  type="text"
-                  autoComplete="off"
-                  maxLength={ACTION_MAX}
-                  value={editing}
-                  disabled={action === undefined && actionsOfRound >= MAX_ACTIONS}
-                  onChange={(event) => setDraft({ card: check.card, text: event.target.value })}
-                />
               )}
-            </Field>
-            <button
-              className="sb-secondary-action"
-              type="submit"
-              disabled={action === undefined && actionsOfRound >= MAX_ACTIONS}
-            >
-              {t("check.actionSave")}
-            </button>
-            {next !== null && (
-              <p>
-                <button className="sb-text-action" type="button" onClick={() => setAsking(true)}>
-                  {t("check.end")}
-                </button>
-              </p>
-            )}
-          </form>
-        )}
-        {revealed && !admin && action !== undefined && (
-          <p className="app-measure">{t("check.actionNoted", { text: action.text })}</p>
-        )}
+            </>
+          )}
 
-        <section className="app-check__name" aria-labelledby="app-h-check-name">
-          <h2 className="sb-list-header" id="app-h-check-name">
-            {t("check.nameTitle")}
-          </h2>
-          {live.name === null ? (
-            <form noValidate onSubmit={saveName} aria-label={t("check.nameTitle")}>
+          {revealed && current !== undefined && (
+            <div className="app-check__revealed">
+              {current.result === null ? (
+                <>
+                  <p className="app-result__title">{t("check.few")}</p>
+                  <p className="app-measure app-muted">{t("check.fewText")}</p>
+                </>
+              ) : (
+                <>
+                  <p className="app-result__title">
+                    <span className="sb-tag">{t(`pulse.spread.${current.result.spread}`)}</span>
+                  </p>
+                  <Shares result={current.result} />
+                </>
+              )}
+            </div>
+          )}
+
+          {revealed && admin && (
+            <form className="app-check__action" noValidate onSubmit={saveAction}>
               <Field
-                id="app-check-name"
-                label={t("check.nameLabel")}
+                id="app-check-action"
+                label={t("check.action")}
                 optional={t("common.optional")}
-                help={t("check.nameHelp")}
+                help={
+                  action === undefined && actionsOfRound >= MAX_ACTIONS
+                    ? t("check.actionLimit", { max: MAX_ACTIONS })
+                    : t("check.actionHelp", { max: MAX_ACTIONS })
+                }
               >
                 {(control) => (
                   <input
                     {...control}
                     type="text"
-                    autoComplete="nickname"
-                    maxLength={DISPLAY_NAME_MAX}
-                    value={nameDraft}
-                    onChange={(event) => setNameDraft(event.target.value)}
+                    autoComplete="off"
+                    maxLength={ACTION_MAX}
+                    value={editing}
+                    disabled={action === undefined && actionsOfRound >= MAX_ACTIONS}
+                    onChange={(event) => setDraft({ card: check.card, text: event.target.value })}
                   />
                 )}
               </Field>
-              <button className="sb-text-action" type="submit">
-                {t("check.nameSave")}
+              <button
+                className="sb-secondary-action"
+                type="submit"
+                disabled={action === undefined && actionsOfRound >= MAX_ACTIONS}
+              >
+                {t("check.actionSave")}
               </button>
+              {next !== null && (
+                <p>
+                  <button className="sb-text-action" type="button" onClick={() => setAsking(true)}>
+                    {t("check.end")}
+                  </button>
+                </p>
+              )}
             </form>
-          ) : (
-            <p>
-              {t("check.nameShown", { name: live.name })}{" "}
-              <button className="sb-text-action" type="button" onClick={() => useTeam.getState().setName(null)}>
-                {t("check.nameRemove")}
-              </button>
-            </p>
           )}
+          {revealed && !admin && action !== undefined && (
+            <p className="app-measure">{t("check.actionNoted", { text: action.text })}</p>
+          )}
+        </div>
+
+        <section aria-labelledby="app-h-check-name">
+          <h2 className="sb-list-header" id="app-h-check-name">
+            {t("check.nameTitle")}
+          </h2>
+          <div className="sb-card">
+            {live.name === null ? (
+              <form noValidate onSubmit={saveName} aria-label={t("check.nameTitle")}>
+                <Field
+                  id="app-check-name"
+                  label={t("check.nameLabel")}
+                  optional={t("common.optional")}
+                  help={t("check.nameHelp")}
+                >
+                  {(control) => (
+                    <input
+                      {...control}
+                      type="text"
+                      autoComplete="nickname"
+                      maxLength={DISPLAY_NAME_MAX}
+                      value={nameDraft}
+                      onChange={(event) => setNameDraft(event.target.value)}
+                    />
+                  )}
+                </Field>
+                <button className="sb-text-action" type="submit">
+                  {t("check.nameSave")}
+                </button>
+              </form>
+            ) : (
+              <p>
+                {t("check.nameShown", { name: live.name })}{" "}
+                <button className="sb-text-action" type="button" onClick={() => useTeam.getState().setName(null)}>
+                  {t("check.nameRemove")}
+                </button>
+              </p>
+            )}
+          </div>
         </section>
       </div>
 

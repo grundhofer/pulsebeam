@@ -1,6 +1,6 @@
 # PulseBeam: die Web-App
 
-Die App im Browser, gewachsen aus der sebaro-Startvorlage `webapp-vite` über IdeaBeam, mit der sebaro-Kopie v3.1.3. Wie sie gebaut ist, steht im Bauplan
+Die App im Browser, gewachsen aus der sebaro-Startvorlage `webapp-vite` über IdeaBeam, mit der sebaro-Kopie v5.0.0. Wie sie gebaut ist, steht im Bauplan
 [`BLUEPRINT.md`](BLUEPRINT.md); was am Starter geändert wurde, in [`docs/HERKUNFT.md`](../../docs/HERKUNFT.md). Befehle
 und Regeln des ganzen Repositorys: [`AGENTS.md`](../../AGENTS.md).
 

@@ -13,7 +13,7 @@
     />
     <!-- the product's name, from sebaro.product.json (vite.config.ts) -->
     <title></title>
-    <!-- theme-init.js first, before anything paints: the stored theme, tone, motion setting and language. A classic
+    <!-- theme-init.js first, before anything paints: the stored theme, motion setting and language. A classic
          script of the copy, served as a file by the plugin in vite.config.ts -->
     <script src="/sebaro/js/theme-init.js" vite-ignore></script>
     <!-- sb-start.js next, also before anything paints: on the first visit per tab it shows the start
@@ -26,12 +26,16 @@
     <link rel="stylesheet" href="/src/app.css" />
     <!-- sebaro:head -->
   </head>
-  <body class="sb-page">
-    <!-- the start: the copy's .sb-start, the whole screen in the product's colour with its white sign, written here by
-         the plugin in vite.config.ts -->
+  <!-- data-sb-fit-framework: React renders into this page and keeps its nodes; sb-fit.js splits only a text that
+       stands alone in its element and moves no node of React's -->
+  <body class="sb-page" data-sb-fit-framework>
+    <!-- the start: the copy's .sb-start, the app's icon on the plain ground, written here by the plugin in vite.config.ts -->
     <!-- sebaro:start -->
     <!-- sebaro:sprite -->
     <div id="app"></div>
+    <!-- sb-fit.js of the copy: the forms of the parts at large text, whole words in the steps, and the light behind the
+         main action instead of behind the footer. It measures again whenever React renders a view -->
+    <script src="/sebaro/js/sb-fit.js" vite-ignore></script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
