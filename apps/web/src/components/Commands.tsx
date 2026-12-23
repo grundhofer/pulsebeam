@@ -18,7 +18,7 @@ export function Commands({ places }: Props) {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const { theme, language } = useChoices();
-  const { reduceMotion, setReduceMotion } = useAppearance();
+  const { reduceMotion, setReduceMotion, light, setLight, leftHand, setLeftHand } = useAppearance();
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
@@ -59,6 +59,8 @@ export function Commands({ places }: Props) {
           checked: reduceMotion,
           run: () => setReduceMotion(!reduceMotion),
         },
+        { id: "app-cmd-glow", label: t("settings.light"), checked: light, run: () => setLight(!light) },
+        { id: "app-cmd-hand", label: t("settings.hand"), checked: leftHand, run: () => setLeftHand(!leftHand) },
       ],
     },
     {

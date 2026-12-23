@@ -1,4 +1,4 @@
-// Settings.tsx: „Einstellungen“: „Bewegung immer reduzieren“ and „Über“. „Hell oder Dunkel“ and the language stand in
+// Settings.tsx: „Einstellungen“: „Bewegung immer reduzieren“, „Licht am Hauptknopf“, „Hauptknopf links“ and „Über“. „Hell oder Dunkel“ and the language stand in
 // the site's head and in a team room's „Mehr“ menu. No action zone: every choice applies at once. „Über“ shows the sign
 // tile, the name and the version, then the sender with the copy's key mark, where the data lies and the way to
 // the licences.
@@ -16,18 +16,20 @@ import { useAppearance } from "../store/appearance";
 
 export default function Settings() {
   const { t } = useTranslation();
-  const { reduceMotion, setReduceMotion } = useAppearance();
+  const { reduceMotion, setReduceMotion, light, setLight, leftHand, setLeftHand } = useAppearance();
 
   return (
     <View name="einstellungen" type="settings" title={t("settings.title")} noPrimary>
       <div className="sb-container sb-stack sb-stack--group">
-        <div className="sb-card">
+        <div className="sb-card app-settings-group">
           <Switch
             label={t("settings.motion")}
             help={t("settings.motionHelp")}
             checked={reduceMotion}
             onChange={setReduceMotion}
           />
+          <Switch label={t("settings.light")} help={t("settings.lightHelp")} checked={light} onChange={setLight} />
+          <Switch label={t("settings.hand")} help={t("settings.handHelp")} checked={leftHand} onChange={setLeftHand} />
         </div>
         <h2 className="sb-type-title" id="app-about-h">
           {t("settings.about")}

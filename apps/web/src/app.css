@@ -45,6 +45,21 @@
     --sb-light-x: calc(50% + min(50%, var(--sb-size-measure-prose) / 2) - var(--sb-spacing-gutter) - 100px);
   }
 }
+/* „Hauptknopf links“: the action and its light at the column's start (no sebaro token: 100 px as above) */
+@media (min-width: 40rem) {
+  :root[data-sb-hand="left"] .app-page.sb-view--wide {
+    --sb-light-x: calc(50% - min(50%, var(--sb-size-measure-prose) / 2) + var(--sb-spacing-gutter) + 100px);
+  }
+  :root[data-sb-hand="left"] .app-page .sb-primary-action-bar > .sb-action-hint {
+    text-align: start;
+  }
+  :root[data-sb-hand="left"] .sb-primary-action-bar > .sb-secondary-action {
+    margin-inline: var(--sb-space-0) auto;
+  }
+  :root[data-sb-hand="left"] .app-page .sb-primary-action-bar > .sb-secondary-action + .sb-primary-action {
+    margin-inline: var(--sb-space-0);
+  }
+}
 /* a second key beside the primary action: on a phone they share the bar, the primary one taking what is left; in the
    bar's wide form both stand at its end */
 .sb-primary-action-bar:has(> .sb-secondary-action) {
@@ -311,6 +326,10 @@
 }
 .app-main .sb-card .sb-text-action {
   margin-inline-start: calc(-1 * var(--sb-space-2));
+}
+/* the switches of „Einstellungen“ on their one tile, apart */
+.app-settings-group {
+  gap: var(--sb-space-4);
 }
 /* the facts of „Einstellungen“ stand in the column's edges, as the lists beside them do */
 .app-main .sb-container > .sb-meta-list {

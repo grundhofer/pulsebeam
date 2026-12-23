@@ -184,8 +184,9 @@ export function PrivacyEn() {
           team room.
         </li>
         <li>
-          <code>sb-lang</code>, <code>sb-theme</code>, <code>sb-tone</code>, <code>sb-motion</code>: the language and
-          your choice of light or dark, the tone and reduced motion.
+          <code>sb-lang</code>, <code>sb-theme</code>, <code>sb-motion</code>, <code>sb-light</code>,{" "}
+          <code>sb-left-hand</code>: the language and your choice of light or dark, reduced motion, light and side of
+          the main button.
         </li>
         <li>
           <code>sb-started</code> (sessionStorage, ends with the tab): that the start screen was shown in this tab.
