@@ -83,7 +83,7 @@ function Page({ page }: { page: PublicPage }) {
       zone={
         action && (
           <ActionZone hint={action.note}>
-            <Link className="sb-primary-action" to={action.to}>
+            <Link className="sb-primary-action" to={action.to} data-sb-light="calm">
               <Icon name="plus" />
               <span className="sb-primary-action__label">{action.text}</span>
             </Link>
