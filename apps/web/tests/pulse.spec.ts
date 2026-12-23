@@ -25,7 +25,8 @@ async function answer(page: Page, steps: string[]) {
   await primary(page).click();
   await expect(page.locator("[data-sb-view] h1")).toHaveText("Puls beantworten");
   for (const [index, step] of steps.entries()) {
-    await expect(page.getByText(`Frage ${index + 1} von ${steps.length} ·`)).toBeVisible();
+    // the steps' name, which both forms carry: whether the words or the line below shows depends on the font's width
+    await expect(page.getByRole("list", { name: `Frage ${index + 1} von ${steps.length}`, exact: true })).toBeVisible();
     await page.getByRole("radio", { name: step, exact: true }).check();
     await primary(page).click();
   }
