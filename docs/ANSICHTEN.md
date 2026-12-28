@@ -64,7 +64,8 @@ Der Grund, warum es das Produkt gibt, ist der **Check live** (Kernsicht, PLAN.md
   Satz zum Betriebsrat und dem Link zur Datenschutzerklärung. Keine Hauptaktion.
 - **Startseite:** neu der Abschnitt „Zwei Kataloge“ mit einem Link je Katalog-Seite, und unter der Antwort „Wie anonym
   ist es wirklich?“ der Link „Alle Garantien und Grenzen“. Die Sätze „folgt mit der nächsten Fassung“ sind weg.
-- **Fußzeile jeder Seite:** nach den drei Rechtstexten „Anonymität“, zur Adresse in der Sprache der Seite.
+- **Fußzeile jeder Seite:** nach den drei Rechtstexten „Anonymität“, zur Adresse in der Sprache der Seite; nach „GitHub“
+  „Vom selben Entwickler“ mit RetroBeam und IdeaBeam.
 
 ## Verlauf und Takt (Etappe 4)
 

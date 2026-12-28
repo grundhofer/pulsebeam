@@ -8,7 +8,11 @@ import { LOCALES, prerender, translator } from "./prerender";
 import { SITE_ORIGIN } from "./site";
 
 const SHELL =
-  '<!doctype html>\n<html lang="de" data-sb-language="stored" data-sb-start>\n  <head>\n    <title>PulseBeam</title>\n' +
+  '<!doctype html>\n<html lang="de" data-sb-language="stored" data-sb-start>\n  <head>\n    <title>Start · PulseBeam</title>\n' +
+  '    <meta\n      name="description"\n      content="The start"\n    />\n' +
+  '    <meta property="og:title" content="Start · PulseBeam" />\n' +
+  '    <meta\n      property="og:description"\n      content="The start"\n    />\n' +
+  '    <meta property="og:locale" content="de_DE" />\n    <meta property="og:locale:alternate" content="en_US" />\n' +
   '    <script type="module" src="/assets/index.js"></script>\n  </head>\n  <body class="sb-page">\n' +
   '    <div id="app"></div>\n  </body>\n</html>\n';
 
@@ -43,6 +47,15 @@ test("one file per address and language, each in its language, with its title, s
   expect(english).toContain(`<link rel="canonical" href="${SITE_ORIGIN}/en/team-check" />`);
   expect(english).toContain(`<link rel="alternate" hreflang="de" href="${SITE_ORIGIN}/team-check" />`);
   expect(english).toContain(`<link rel="alternate" hreflang="x-default" href="${SITE_ORIGIN}/team-check" />`);
+  // the shell's own sentence and link preview make way for the page's
+  for (const html of Object.values(files)) {
+    expect(html).not.toContain("The start");
+    expect(html.match(/<meta name="description"/g)).toHaveLength(1);
+  }
+  expect(english).toContain('<meta property="og:title" content="Team check: all cards and their poles · PulseBeam" />');
+  expect(english).toMatch(/<meta property="og:description" content="The Team check of PulseBeam: 10 cards/);
+  expect(english).toContain('<meta property="og:locale" content="en_US" />');
+  expect(files["team-check.html"]).toContain('<meta property="og:locale" content="de_DE" />');
   // the app's script stays, and its root holds the text
   expect(english).toContain('<script type="module" src="/assets/index.js"></script>');
   expect(files["anonym.html"]).toContain('<html lang="de" data-sb-start>');

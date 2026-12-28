@@ -152,14 +152,13 @@ function sebaro(): Plugin {
       const list = licences().map(({ name, version, licence }) => ({ name, version, licence }));
       return `export default ${JSON.stringify(list)};`;
     },
-    // the start as the first element of the body, then the icon sprite inline; the product's name as the title and
-    // its head snippet in the head
+    // the start as the first element of the body, then the icon sprite inline; the product's head
+    // snippet in the head
     transformIndexHtml(html) {
       return html
         .replace("<!-- sebaro:start -->", start)
         .replace("<!-- sebaro:sprite -->", () => read("src/sebaro/icons/sprite.svg").toString().trim())
-        .replace("<!-- sebaro:head -->", () => read("sebaro-product/web/head.snippet.html").toString().trim())
-        .replace("<title></title>", () => `<title>${json("sebaro.product.json").name}</title>`);
+        .replace("<!-- sebaro:head -->", () => read("sebaro-product/web/head.snippet.html").toString().trim());
     },
   };
 }

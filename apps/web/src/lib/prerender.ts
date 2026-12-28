@@ -79,12 +79,15 @@ function swap(html: string, from: string | RegExp, to: string): string {
   return next;
 }
 
+/** A <meta> of the shell by its name or property, on one line or several. */
+const META = (attribute: "name" | "property", value: string) =>
+  new RegExp(`<meta\\s+${attribute}="${value}"\\s+content="[^"]*"\\s*/>`);
+
 /** The shell of the built app (dist/client/index.html) as the file of one page in one language. */
 export function pageHtml(shell: string, doc: PublicDoc, page: PublicPage, lang: SiteLang, t: Translate): string {
   const e = escapeHtml;
   const paths = PUBLIC_PATHS[page];
   const head = [
-    `<meta name="description" content="${e(doc.description)}" />`,
     `<link rel="canonical" href="${e(SITE_ORIGIN + paths[lang])}" />`,
     ...SITE_LANGS.map(
       (other) => `<link rel="alternate" hreflang="${other}" href="${e(SITE_ORIGIN + paths[other])}" />`,
@@ -94,7 +97,25 @@ export function pageHtml(shell: string, doc: PublicDoc, page: PublicPage, lang: 
   let html = shell;
   // the address decides the language: the page has no stored language (theme-init.js of the copy leaves its lang)
   html = swap(html, /<html lang="[^"]*" data-sb-language="stored"/, `<html lang="${lang}"`);
-  html = swap(html, /<title>[^<]*<\/title>/, `<title>${e(t("app.title", { view: doc.tab }))}</title>`);
+  // the shell's title, sentence and link preview are the start's: the page puts its own in their place
+  const title = e(t("app.title", { view: doc.tab }));
+  html = swap(html, /<title>[^<]*<\/title>/, `<title>${title}</title>`);
+  html = swap(html, META("name", "description"), `<meta name="description" content="${e(doc.description)}" />`);
+  html = swap(html, META("property", "og:title"), `<meta property="og:title" content="${title}" />`);
+  html = swap(
+    html,
+    META("property", "og:description"),
+    `<meta property="og:description" content="${e(doc.description)}" />`,
+  );
+  if (lang === "en") {
+    // the shell's link preview names German first
+    html = swap(html, META("property", "og:locale"), '<meta property="og:locale" content="en_US" />');
+    html = swap(
+      html,
+      META("property", "og:locale:alternate"),
+      '<meta property="og:locale:alternate" content="de_DE" />',
+    );
+  }
   html = swap(html, "</head>", `    ${head}\n  </head>`);
   html = swap(html, '<div id="app"></div>', `<div id="app">${bodyOf(doc)}</div>`);
   return html;
