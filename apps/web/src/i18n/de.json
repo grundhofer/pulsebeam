@@ -65,7 +65,7 @@
     "all": "Alle Teams auf diesem Gerät"
   },
   "landing": {
-    "tab": "Anonymer Team-Check",
+    "tab": "Team Health Check, anonym und ohne Konto",
     "claim": "Wie geht es deinem Team wirklich?",
     "lede": "Ein kurzer Puls in jedem Sprint und ein geführter Check im Quartal, anonym und ohne Konto. {{app}} zeigt zuerst, wo ihr euch uneinig seid.",
     "ctaHint": "Kein Konto nötig. Du legst ein Team an und teilst den Link.",
@@ -440,7 +440,8 @@
   "footer": {
     "copyright": "© {{year}} {{app}}",
     "github": "GitHub",
-    "source": "Quelltext der laufenden Version"
+    "source": "Quelltext der laufenden Version",
+    "siblings": "Vom selben Entwickler:"
   },
   "notFound": {
     "title": "Unbekannte Adresse",

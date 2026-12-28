@@ -65,7 +65,7 @@
     "all": "All teams on this device"
   },
   "landing": {
-    "tab": "Anonymous team check",
+    "tab": "Team health check, anonymous, no account",
     "claim": "How is your team really doing?",
     "lede": "A short pulse every sprint and a guided check every quarter, anonymous and without an account. {{app}} shows first where you disagree.",
     "ctaHint": "No account needed. You create a team and share the link.",
@@ -440,7 +440,8 @@
   "footer": {
     "copyright": "© {{year}} {{app}}",
     "github": "GitHub",
-    "source": "Source code of the running version"
+    "source": "Source code of the running version",
+    "siblings": "From the same developer:"
   },
   "notFound": {
     "title": "Unknown address",
